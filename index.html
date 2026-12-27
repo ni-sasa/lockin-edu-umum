@@ -161,8 +161,9 @@
             <div>
               <p class="text-sm font-bold text-slateText">Contoh hasil Mini Tryout</p>
               <p class="text-sm font-semibold text-slateText">41 dari 70 soal benar</p>
+              <p class="text-sm font-semibold text-slateText">Perkiraan skor, skala 200–800</p>
             </div>
-            <p class="font-poppins font-extrabold text-5xl text-brand leading-none">59</p>
+            <p id="landingSkor" class="font-poppins font-extrabold text-5xl text-brand leading-none"></p>
           </div>
           <div id="landingContoh" class="mt-5 space-y-3"></div>
           <p class="mt-5 text-sm font-bold bg-accentLight text-amber-900 rounded-xl px-4 py-3">Latih dulu: Penalaran Matematika dan Pengetahuan Kuantitatif</p>
@@ -844,7 +845,7 @@
         <div class="flex items-center gap-4">
           <div class="w-20 h-20 rounded-full bg-brandLight border-4 border-brand flex flex-col items-center justify-center shrink-0">
             <span id="resultScore" class="font-poppins font-black text-2xl text-brand leading-none">0</span>
-            <span class="text-xs font-bold text-slateText mt-0.5">dari 100</span>
+            <span id="resultSkala" class="text-xs font-bold text-slateText mt-0.5">dari 100</span>
           </div>
           <div class="min-w-0">
             <p class="text-xs font-bold text-slateText">Hasil tes</p>
@@ -1208,6 +1209,13 @@
         .replace(/'/g, "&#039;");
     }
 
+    // Mini Tryout dan Tryout Penuh ditampilkan pada skala 200-800 (perkiraan, bukan IRT); latihan tetap 0-100.
+    // Nilai yang disimpan di server tetap 0-100, jadi data lama ikut tampil benar.
+    function skorUtbk(n) { return Math.round(200 + (Number(n) || 0) * 6); }
+    function skalaUtbk(judul) { return /^(ASM|TO)-/.test(resolvePackQuery(judul)); }
+    function skorAdmin(n, kategori) { return kategori === 'Asesmen' || kategori === 'Tryout' ? skorUtbk(n) : n; }
+    function skorTampil(n, judul) { return skalaUtbk(judul) ? skorUtbk(n) : n; }
+
     function resolvePackQuery(subtes) {
       // Tidak peka huruf besar/kecil: judul di layar bisa tampil KAPITAL karena CSS (innerText ikut kapital)
       const s = String(subtes || "").toLowerCase();
@@ -1443,9 +1451,10 @@
 
       // Contoh nilai (10 soal per subtes, total 41 dari 70)
       const contoh = [['Penalaran Umum', 7], ['Pengetahuan & Pemahaman Umum', 6], ['Bacaan & Menulis', 8], ['Pengetahuan Kuantitatif', 4], ['Literasi Ilmu Pengetahuan', 7], ['Literasi Bahasa Inggris', 6], ['Penalaran Matematika', 3]];
+      document.getElementById('landingSkor').innerText = skorUtbk(59);
       document.getElementById('landingContoh').innerHTML = contoh.map(([nama, n]) => `
         <div>
-          <div class="flex justify-between gap-3 text-sm font-bold"><span>${escapeHtml(nama)}</span><span>${n * 10}</span></div>
+          <div class="flex justify-between gap-3 text-sm font-bold"><span>${escapeHtml(nama)}</span><span>${skorUtbk(n * 10)}</span></div>
           <div class="mt-1 h-2 rounded-full bg-slateLight overflow-hidden"><div class="h-full rounded-full ${n < 5 ? 'bg-accent' : 'bg-brand'}" style="width:${n * 10}%"></div></div>
         </div>`).join('');
 
@@ -1960,7 +1969,7 @@
       box.innerHTML = `
         <div class="bg-white p-4 sm:p-5 rounded-3xl border border-accent/60 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="font-extrabold text-sm text-navyDark">${lemah ? `Nilai terendahmu: ${escapeHtml(lemah.subtes)} (${escapeHtml(lemah.skor)})` : 'Lanjutkan dengan latihan per subtes'}</p>
+            <p class="font-extrabold text-sm text-navyDark">${lemah ? `Skor terendahmu: ${escapeHtml(lemah.subtes)} (${skorUtbk(lemah.skor)})` : 'Lanjutkan dengan latihan per subtes'}</p>
             <p class="text-xs text-slateText font-medium mt-0.5">${lemah ? 'Mulai perbaiki dari subtes ini lewat paket latihan dan materinya.' : 'Paket latihan dan materi tersedia untuk 7 subtes.'}</p>
           </div>
           <button type="button" onclick="openPaketModal(1)" class="w-full sm:w-auto shrink-0 bg-accent hover:bg-accentDark text-navyDark font-extrabold text-sm px-5 h-11 rounded-xl cursor-pointer">Buka paket lengkap</button>
@@ -2334,7 +2343,7 @@
           </div>
           <div class="flex justify-between items-center text-navyDark">
             <span class="font-semibold">Skor Terakhir:</span>
-            <span class="font-black text-brand text-base font-poppins">${attemptData.skor} / 100</span>
+            <span class="font-black text-brand text-base font-poppins">${skorTampil(attemptData.skor, subtesJudul)} / ${skalaUtbk(subtesJudul) ? 800 : 100}</span>
           </div>
           <div class="flex justify-between items-center text-slateText text-xs">
             <span>Mulai / Selesai:</span>
@@ -2771,7 +2780,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0"><p class="text-sm font-extrabold text-navyDark leading-snug">${escapeHtml(p.subtes || p.paket)}</p>
             <p class="text-xs font-semibold text-slateText">${escapeHtml(p.paket)} • ${escapeHtml(p.kategori)} • ${p.jumlah}x dikerjakan</p></div>
-            <span class="shrink-0 text-sm font-black ${p.rata >= 70 ? 'text-emerald-600' : (p.rata >= 50 ? 'text-amber-600' : 'text-red-600')}">${p.rata}</span>
+            <span class="shrink-0 text-sm font-black ${p.rata >= 70 ? 'text-emerald-600' : (p.rata >= 50 ? 'text-amber-600' : 'text-red-600')}">${skorAdmin(p.rata, p.kategori)}</span>
           </div>
           <div class="mt-1.5 h-1.5 bg-slateLight rounded-full overflow-hidden"><div class="h-full bg-brand rounded-full" style="width:${Math.round(p.jumlah / maks * 100)}%"></div></div>
         </div>`).join('');
@@ -2848,7 +2857,7 @@
               <p class="text-xs font-bold mt-0.5 ${s.aksesAktif ? 'text-emerald-700' : 'text-slateText'}">Paket ${escapeHtml(namaPaket(s.paketAkses))}${s.aktifSampai && !s.aksesAktif ? ' (berakhir)' : ''}</p>
             </div>
             <div class="text-right shrink-0">
-              <p class="font-black text-lg leading-none ${skorCls}">${s.skorTerakhir == null ? '-' : s.skorTerakhir}</p>
+              <p class="font-black text-lg leading-none ${skorCls}">${s.skorTerakhir == null ? '-' : skorTampil(s.skorTerakhir, s.paketTerakhir)}</p>
               <p class="text-xs font-bold text-slateText mt-1">${s.jumlahTes} tes</p>
             </div>
           </div>`;
@@ -2865,7 +2874,7 @@
     }
 
     function unduhSiswaCsv() {
-      const kolom = [['Nama', 'nama'], ['Email', 'email'], ['Kelas', 'kelas'], ['Asal Sekolah', 'asalSekolah'], ['No WhatsApp', 'noWa'], ['Jenis Kelamin', 'jenisKelamin'], ['Kampus 1', 'univ1'], ['Jurusan 1', 'jurusan1'], ['Kampus 2', 'univ2'], ['Jurusan 2', 'jurusan2'], ['Terdaftar', 'daftar'], ['Jumlah Tes', 'jumlahTes'], ['Skor Terakhir', 'skorTerakhir'], ['Tes Terakhir', 'terakhir'], ['Paket', 'paketAkses'], ['Aktif Sampai', 'aktifSampai']].concat(isTutor() ? [] : [['Tutor', 'tutor']]);
+      const kolom = [['Nama', 'nama'], ['Email', 'email'], ['Kelas', 'kelas'], ['Asal Sekolah', 'asalSekolah'], ['No WhatsApp', 'noWa'], ['Jenis Kelamin', 'jenisKelamin'], ['Kampus 1', 'univ1'], ['Jurusan 1', 'jurusan1'], ['Kampus 2', 'univ2'], ['Jurusan 2', 'jurusan2'], ['Terdaftar', 'daftar'], ['Jumlah Tes', 'jumlahTes'], ['Skor Terakhir (0-100)', 'skorTerakhir'], ['Tes Terakhir', 'terakhir'], ['Paket', 'paketAkses'], ['Aktif Sampai', 'aktifSampai']].concat(isTutor() ? [] : [['Tutor', 'tutor']]);
       const baris = [kolom.map(k => csvSel(k[0])).join(',')].concat(adminSiswaTersaring().map(s => kolom.map(k => csvSel(k[1] === 'noWa' ? tampilWa(s.noWa) : s[k[1]])).join(',')));
       const blob = new Blob(['﻿' + baris.join('\r\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
@@ -2907,7 +2916,7 @@
           <div class="flex items-center justify-between gap-3 py-2.5 border-b border-slateSubtle last:border-0">
             <div class="min-w-0"><p class="text-xs font-extrabold text-navyDark leading-snug">${escapeHtml(x.subtes)}</p>
             <p class="text-xs font-semibold text-slateText">${escapeHtml(x.kategori)} • ${escapeHtml(x.waktu)} • ${x.benar}/${x.total} benar • ${escapeHtml(x.waktuPengerjaan)}</p></div>
-            <span class="shrink-0 font-black text-base ${x.skor >= 70 ? 'text-emerald-600' : (x.skor >= 50 ? 'text-amber-600' : 'text-red-600')}">${x.skor}</span>
+            <span class="shrink-0 font-black text-base ${x.skor >= 70 ? 'text-emerald-600' : (x.skor >= 50 ? 'text-amber-600' : 'text-red-600')}">${skorAdmin(x.skor, x.kategori)}</span>
           </div>`).join('') : '<p class="text-xs font-semibold text-slateText">Belum ada tes yang diselesaikan.</p>');
       } catch (e) {
         const el = document.getElementById('adminRiwayat');
@@ -3454,8 +3463,8 @@
 
     let reviewAdaBobot = false;
 
-    // Nilai per subtes (Asesmen/Tryout) + estimasi skala UTBK
-    function renderResultRincian(rincian, skor) {
+    // Skor per subtes (Mini Tryout/Tryout) pada skala 200-800
+    function renderResultRincian(rincian) {
       const box = document.getElementById('resultRincian');
       if (!box) return;
       if (!Array.isArray(rincian) || rincian.length < 2) {
@@ -3463,23 +3472,22 @@
         box.innerHTML = "";
         return;
       }
-      const est = Math.round(200 + (Number(skor) || 0) * 6);
       const warna = n => n >= 70 ? 'bg-ok' : (n >= 40 ? 'bg-accent' : 'bg-red-500');
       box.classList.remove('hidden');
       box.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="font-extrabold text-sm text-navyDark">Nilai per subtes</p>
-          <span class="text-xs font-bold text-amber-800 bg-accentLight border border-accent/40 px-2.5 py-1 rounded-lg">Estimasi skala UTBK: <b>${est}</b> <span class="font-semibold">(200–800)</span></span>
+          <p class="font-extrabold text-sm text-navyDark">Skor per subtes</p>
+          <span class="text-xs font-bold text-amber-800 bg-accentLight border border-accent/40 px-2.5 py-1 rounded-lg">Perkiraan, skala 200–800</span>
         </div>
         ${rincian.map(r => `
           <div>
             <div class="flex items-center justify-between text-xs font-bold text-navyDark mb-1">
               <span class="min-w-0 pr-2">${escapeHtml(r.subtes)}</span>
-              <span class="shrink-0">${escapeHtml(r.skor)} <span class="text-slateText font-semibold">(${escapeHtml(r.benar)}/${escapeHtml(r.total)} benar)</span></span>
+              <span class="shrink-0">${skorUtbk(r.skor)} <span class="text-slateText font-semibold">(${escapeHtml(r.benar)}/${escapeHtml(r.total)} benar)</span></span>
             </div>
             <div class="h-2 w-full bg-slateLight rounded-full overflow-hidden"><div class="h-full ${warna(Number(r.skor) || 0)} rounded-full" style="width: ${Math.max(0, Math.min(100, Number(r.skor) || 0))}%"></div></div>
           </div>`).join('')}
-        <p class="text-xs text-slateText font-medium leading-relaxed">Skor akhir adalah rata-rata nilai semua subtes. Estimasi skala UTBK hanya perkiraan kasar: UTBK asli memakai IRT dengan parameter yang tidak dipublikasikan.</p>
+        <p class="text-xs text-slateText font-medium leading-relaxed">Skor mulai dari 200 (semua salah) sampai 800 (semua benar). Ini perkiraan untuk memantau kemajuanmu. UTBK asli memakai penilaian IRT, jadi skormu nanti bisa berbeda.</p>
       `;
     }
 
@@ -3491,7 +3499,7 @@
       reviewAdaBobot = new Set((soalList || []).map(q => Number(q.bobot) || 1)).size > 1;
       const catatan = document.getElementById('resultBobotNote');
       if (catatan) catatan.classList.toggle('hidden', !reviewAdaBobot);
-      renderResultRincian(rincian, skor);
+      renderResultRincian(rincian);
       renderAjakanPaket(rincian);
 
       document.getElementById('dashboardSection').classList.add('hidden');
@@ -3500,7 +3508,8 @@
       setFocusMode(false);
 
       document.getElementById('reviewSubtesNama').innerText = subtesNama;
-      document.getElementById('resultScore').innerText = skor;
+      document.getElementById('resultScore').innerText = skorTampil(skor, subtesNama);
+      document.getElementById('resultSkala').innerText = skalaUtbk(subtesNama) ? 'dari 800' : 'dari 100';
       document.getElementById('resultCorrect').innerText = benar;
       document.getElementById('resultTotal').innerText = total;
 
@@ -3710,7 +3719,7 @@
         item.className = "p-3.5 sm:p-4 bg-white rounded-2xl border border-slateSubtle shadow-card flex items-center gap-3.5";
         item.innerHTML = `
           <div class="w-14 h-14 rounded-2xl border ${warna} flex flex-col items-center justify-center shrink-0">
-            <span class="font-poppins font-black text-lg leading-none">${skor}</span>
+            <span class="font-poppins font-black text-lg leading-none">${skorTampil(skor, res.subtes)}</span>
             <span class="text-[11px] font-bold opacity-70 mt-0.5">SKOR</span>
           </div>
           <div class="min-w-0 flex-1">
@@ -3853,7 +3862,7 @@
         const terkunci = jadwalInfo(pack).state !== 'terbuka';
         const done = findUserAttempt(judul);
         const chip = perluPaket ? chipPaket(tingkatPerlu(pack)) : jadwalChip(pack);
-        const selesai = done ? `<span class="text-xs font-extrabold text-emerald-800 bg-okLight px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Skor ${escapeHtml(done.skor)}</span>` : '';
+        const selesai = done ? `<span class="text-xs font-extrabold text-emerald-800 bg-okLight px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Skor ${skorUtbk(done.skor)}</span>` : '';
         const label = perluPaket ? 'Buka akses' : (done ? 'Pembahasan' : (terkunci ? 'Lihat jadwal' : 'Mulai'));
         const gembok = perluPaket || (terkunci && !done);
         const warna = perluPaket || !gembok ? 'bg-accent hover:bg-accentDark' : 'bg-slateLight hover:bg-slateSubtle';
@@ -3919,7 +3928,8 @@
         if (drillNames.includes(n)) doneSet.add(n);
       });
 
-      const skors = mine.map(r => Number(r.skor)).filter(n => !isNaN(n));
+      // Hanya paket latihan (0-100); skor tryout memakai skala lain
+      const skors = mine.filter(r => drillNames.includes(String(r.subtes || '').trim().toLowerCase())).map(r => Number(r.skor)).filter(n => !isNaN(n));
       const rata = skors.length ? Math.round(skors.reduce((a, b) => a + b, 0) / skors.length) : null;
       const best = skors.length ? Math.max(...skors) : null;
 
