@@ -59,6 +59,8 @@
             slateText: '#64748B',
             creamWhite: '#F8FAFC',
           },
+          // Tulisan kecil: 13px (bawaan Tailwind 12px) supaya nyaman dibaca di HP
+          fontSize: { xs: ['0.8125rem', { lineHeight: '1.15rem' }] },
           fontFamily: {
             poppins: ['Poppins', 'sans-serif'],
             nunito: ['Nunito', 'sans-serif'],
@@ -82,6 +84,8 @@
     /* Pilihan jawaban sempit: rata kiri di HP supaya jarak antar kata tidak melebar, justify di layar lebar */
     .opt-text { text-align: left; overflow-wrap: anywhere; }
     @media (min-width: 640px) { .opt-text { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; } }
+    /* Isian 16px di HP: iPhone tidak memperbesar layar sendiri saat isian ditekan */
+    @media (max-width: 639px) { input, select, textarea { font-size: 16px !important; } }
     #quizSwipeArea { touch-action: pan-y; }
     .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     html { scroll-behavior: smooth; }
@@ -108,8 +112,8 @@
           <img src="logo-lockin.png" alt="LockIn Edu" class="w-full h-full object-contain">
         </div>
         <div class="leading-tight min-w-0">
-          <p class="font-poppins font-extrabold text-[17px] text-navyDark tracking-tight"><span data-app="nama">LockIn <span class="text-brand">Edu</span></span></p>
-          <p class="text-[10px] text-slateText font-bold truncate"><span data-app="tagline">Focus. Master. Conquer.</span><span data-app="mitra"></span></p>
+          <p class="font-poppins font-extrabold text-[17px] text-navyDark tracking-tight whitespace-nowrap"><span data-app="nama">LockIn <span class="text-brand">Edu</span></span></p>
+          <p class="hidden min-[400px]:block text-[11px] text-slateText font-bold truncate"><span data-app="tagline">Focus. Master. Conquer.</span><span data-app="mitra"></span></p>
         </div>
       </div>
 
@@ -118,8 +122,8 @@
         <a href="#tentang" class="hidden md:inline-flex h-11 px-3 items-center text-sm font-bold text-slateText hover:text-brand">Tentang</a>
         <a href="#paket" class="hidden md:inline-flex h-11 px-3 items-center text-sm font-bold text-slateText hover:text-brand">Paket</a>
         <a href="#tanya" class="hidden md:inline-flex h-11 px-3 items-center text-sm font-bold text-slateText hover:text-brand">Tanya jawab</a>
-        <button type="button" onclick="bukaAuth('login')" class="h-11 px-3 sm:px-4 rounded-xl text-sm font-extrabold text-navyDark hover:bg-slateLight cursor-pointer">Masuk</button>
-        <button type="button" onclick="bukaAuth('register')" class="h-11 px-4 rounded-xl text-sm font-extrabold bg-brand hover:bg-brandDark text-white cursor-pointer">Daftar</button>
+        <button type="button" onclick="bukaAuth('login')" class="h-11 px-2.5 sm:px-4 rounded-xl text-sm font-extrabold text-navyDark hover:bg-slateLight cursor-pointer">Masuk</button>
+        <button type="button" onclick="bukaAuth('register')" class="h-11 px-3.5 sm:px-4 rounded-xl text-sm font-extrabold bg-brand hover:bg-brandDark text-white cursor-pointer">Daftar</button>
       </nav>
 
       <div id="userBadge" class="hidden flex items-center gap-2 shrink-0">
@@ -255,7 +259,7 @@
       </div>
 
       <div class="mb-6 pt-1">
-        <span class="px-3 py-1 rounded-full bg-okLight text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider">Langkah 2 dari 2 • Pendaftaran</span>
+        <span class="px-3 py-1 rounded-full bg-okLight text-emerald-800 font-extrabold text-xs uppercase tracking-wider inline-block whitespace-nowrap">Langkah 2 dari 2</span>
         <h2 class="text-2xl font-black text-navyDark font-poppins mt-2">Lengkapi Profil Target Kampus</h2>
         <p class="text-xs text-slateText mt-1">Data ini digunakan untuk memetakan progres nilai UTBK kamu.</p>
       </div>
@@ -279,26 +283,26 @@
           <p class="text-xs font-extrabold text-brand uppercase tracking-wider">Pilihan 1 (Utama)</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slateText mb-1">Universitas Pilihan 1</label>
+              <label class="block text-xs font-bold text-slateText mb-1">Universitas Pilihan 1</label>
               <input type="text" id="profUniv1" placeholder="Misal: UNS" required class="w-full bg-white border border-slateSubtle rounded-xl px-3.5 py-2.5 text-xs text-navyDark font-semibold">
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slateText mb-1">Jurusan Pilihan 1</label>
+              <label class="block text-xs font-bold text-slateText mb-1">Jurusan Pilihan 1</label>
               <input type="text" id="profJurusan1" placeholder="Misal: Informatika" required class="w-full bg-white border border-slateSubtle rounded-xl px-3.5 py-2.5 text-xs text-navyDark font-semibold">
             </div>
           </div>
         </div>
 
         <div class="p-4 bg-accentLight/50 rounded-2xl border border-accent/30 space-y-3">
-          <p class="text-xs font-extrabold text-amber-700 uppercase tracking-wider">Pilihan 2 (Cadangan)</p>
+          <p class="text-xs font-extrabold text-amber-700 uppercase tracking-wider">Pilihan 2 <span class="normal-case tracking-normal font-bold">(boleh dikosongkan)</span></p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slateText mb-1">Universitas Pilihan 2</label>
-              <input type="text" id="profUniv2" placeholder="Misal: UNS" required class="w-full bg-white border border-slateSubtle rounded-xl px-3.5 py-2.5 text-xs text-navyDark font-semibold">
+              <label class="block text-xs font-bold text-slateText mb-1">Universitas Pilihan 2</label>
+              <input type="text" id="profUniv2" placeholder="Misal: UNS" class="w-full bg-white border border-slateSubtle rounded-xl px-3.5 py-2.5 text-xs text-navyDark font-semibold">
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slateText mb-1">Jurusan Pilihan 2</label>
-              <input type="text" id="profJurusan2" placeholder="Misal: Matematika" required class="w-full bg-white border border-slateSubtle rounded-xl px-3.5 py-2.5 text-xs text-navyDark font-semibold">
+              <label class="block text-xs font-bold text-slateText mb-1">Jurusan Pilihan 2</label>
+              <input type="text" id="profJurusan2" placeholder="Misal: Matematika" class="w-full bg-white border border-slateSubtle rounded-xl px-3.5 py-2.5 text-xs text-navyDark font-semibold">
             </div>
           </div>
         </div>
@@ -315,8 +319,8 @@
       <!-- Menu samping (tampil di layar lebar). Di HP dipakai menu bawah. -->
       <div class="hidden md:block md:sticky md:top-20 bg-white p-5 rounded-3xl border border-slateSubtle shadow-card h-fit space-y-2">
         <div class="px-3 pb-2.5 mb-2 border-b border-slateSubtle">
-          <p class="text-[10px] font-extrabold text-brand uppercase tracking-widest">Menu Belajar</p>
-          <p class="text-[11px] font-semibold text-slateText mt-0.5" data-app="tagline">Focus. Master. Conquer.</p>
+          <p class="text-xs font-extrabold text-brand uppercase tracking-widest">Menu Belajar</p>
+          <p class="text-xs font-semibold text-slateText mt-0.5" data-app="tagline">Focus. Master. Conquer.</p>
         </div>
         <button type="button" onclick="switchMenu('beranda')" class="menu-btn w-full text-left px-4 py-3 rounded-2xl font-bold text-xs flex items-center gap-3 bg-brand text-white transition cursor-pointer" id="btn-beranda">
           <i class="fa-solid fa-house w-5 text-center text-sm"></i> Beranda
@@ -395,15 +399,15 @@
             <p id="statBarLabel" class="text-xs text-slateText font-semibold mt-1.5">Belum ada paket yang selesai. Yuk mulai dari satu paket kecil dulu.</p>
             <div class="grid grid-cols-3 gap-2.5 mt-3.5">
               <div class="bg-creamWhite rounded-2xl border border-slateSubtle p-3 text-center">
-                <p class="text-[11px] font-bold text-slateText">Paket selesai</p>
+                <p class="text-xs font-bold text-slateText">Paket selesai</p>
                 <p id="statPaket" class="font-poppins font-black text-lg text-brand mt-0.5">0/14</p>
               </div>
               <div class="bg-creamWhite rounded-2xl border border-slateSubtle p-3 text-center">
-                <p class="text-[11px] font-bold text-slateText">Rata-rata skor</p>
+                <p class="text-xs font-bold text-slateText">Rata-rata skor</p>
                 <p id="statRata" class="font-poppins font-black text-lg text-emerald-700 mt-0.5">-</p>
               </div>
               <div class="bg-creamWhite rounded-2xl border border-slateSubtle p-3 text-center">
-                <p class="text-[11px] font-bold text-slateText">Skor terbaik</p>
+                <p class="text-xs font-bold text-slateText">Skor terbaik</p>
                 <p id="statBest" class="font-poppins font-black text-lg text-amber-600 mt-0.5">-</p>
               </div>
             </div>
@@ -487,7 +491,7 @@
           <div class="bg-white p-6 rounded-3xl border border-slateSubtle shadow-card space-y-4 border-l-4 border-l-brand">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <span class="px-3 py-1 rounded-full bg-okLight text-emerald-800 font-bold text-[10px] uppercase tracking-wider mb-1 inline-block">Gratis</span>
+                <span class="px-3 py-1 rounded-full bg-okLight text-emerald-800 font-bold text-xs uppercase tracking-wider mb-1 inline-block">Gratis</span>
                 <h4 class="font-extrabold text-navyDark text-lg">Mini Tryout Gratis (70 Soal)</h4>
                 <p class="text-xs text-slateText font-medium">10 soal per subtes untuk memetakan kemampuan awal (Minggu 1).</p>
                 <div id="jadwalAsm" class="mt-2"></div>
@@ -513,7 +517,7 @@
               <h3 class="text-xl font-black font-poppins text-navyDark">Live Belajar Bersama Tutor</h3>
               <p class="text-xs text-slateText mt-0.5">Sesi online (Zoom) dan tatap muka: kupas tuntas soal susah, trik cepat, dan review materi.</p>
             </div>
-            <span class="px-3 py-1 rounded-full bg-okLight text-emerald-800 font-bold text-xs flex items-center gap-1.5">
+            <span class="hidden sm:flex shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-okLight text-emerald-800 font-bold text-xs items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-ok animate-pulse"></span> Sesi Live
             </span>
           </div>
@@ -590,27 +594,27 @@
         <div class="grid grid-cols-6 max-w-xl mx-auto">
           <button type="button" data-menu="beranda" onclick="switchMenu('beranda')" class="bnav-btn is-active flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-slateText cursor-pointer">
             <span class="bnav-ico w-12 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-house text-base"></i></span>
-            <span class="text-[10px] font-bold">Beranda</span>
+            <span class="text-[11px] font-bold">Beranda</span>
           </button>
           <button type="button" data-menu="latihan" onclick="switchMenu('latihan')" class="bnav-btn flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-slateText cursor-pointer">
             <span class="bnav-ico w-12 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-pen-to-square text-base"></i></span>
-            <span class="text-[10px] font-bold">Latihan</span>
+            <span class="text-[11px] font-bold">Latihan</span>
           </button>
           <button type="button" data-menu="tes" onclick="switchMenu('tes')" class="bnav-btn flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-slateText cursor-pointer">
             <span class="bnav-ico w-12 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-stopwatch text-base"></i></span>
-            <span class="text-[10px] font-bold">Tryout</span>
+            <span class="text-[11px] font-bold">Tryout</span>
           </button>
           <button type="button" data-menu="live" onclick="switchMenu('live')" class="bnav-btn flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-slateText cursor-pointer">
             <span class="bnav-ico w-12 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-video text-base"></i></span>
-            <span class="text-[10px] font-bold">Live</span>
+            <span class="text-[11px] font-bold">Live</span>
           </button>
           <button type="button" data-menu="materi" onclick="switchMenu('materi')" class="bnav-btn flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-slateText cursor-pointer">
             <span class="bnav-ico w-12 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-book-open text-base"></i></span>
-            <span class="text-[10px] font-bold">Materi</span>
+            <span class="text-[11px] font-bold">Materi</span>
           </button>
           <button type="button" data-menu="progres" onclick="switchMenu('progres')" class="bnav-btn flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-slateText cursor-pointer">
             <span class="bnav-ico w-12 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-chart-line text-base"></i></span>
-            <span class="text-[10px] font-bold">Nilai</span>
+            <span class="text-[11px] font-bold">Nilai</span>
           </button>
         </div>
       </nav>
@@ -663,11 +667,11 @@
           <div class="bg-creamWhite p-5 rounded-2xl border border-slateSubtle space-y-3">
             <p class="text-xs font-extrabold text-brand uppercase tracking-wider">Target Kampus Pilihan</p>
             <div class="p-3 bg-white rounded-xl border border-slateSubtle">
-              <p class="text-[10px] font-bold text-slateText">Pilihan 1 (Utama):</p>
+              <p class="text-xs font-bold text-slateText">Pilihan 1 (Utama):</p>
               <p id="profViewPilihan1" class="text-xs font-extrabold text-navyDark mt-0.5">-</p>
             </div>
             <div class="p-3 bg-white rounded-xl border border-slateSubtle">
-              <p class="text-[10px] font-bold text-slateText">Pilihan 2 (Cadangan):</p>
+              <p class="text-xs font-bold text-slateText">Pilihan 2 (Cadangan):</p>
               <p id="profViewPilihan2" class="text-xs font-extrabold text-navyDark mt-0.5">-</p>
             </div>
           </div>
@@ -710,17 +714,17 @@
             </div>
           </div>
           <div class="p-3 bg-creamWhite rounded-xl border border-slateSubtle space-y-2">
-            <p class="text-[11px] font-extrabold text-brand uppercase">Pilihan 1</p>
+            <p class="text-xs font-extrabold text-brand uppercase">Pilihan 1</p>
             <div class="grid grid-cols-2 gap-2">
               <input type="text" id="editUniv1" placeholder="Univ 1" required class="bg-white border border-slateSubtle rounded-lg px-3 py-2 text-xs font-semibold">
               <input type="text" id="editJurusan1" placeholder="Jurusan 1" required class="bg-white border border-slateSubtle rounded-lg px-3 py-2 text-xs font-semibold">
             </div>
           </div>
           <div class="p-3 bg-creamWhite rounded-xl border border-slateSubtle space-y-2">
-            <p class="text-[11px] font-extrabold text-amber-600 uppercase">Pilihan 2</p>
+            <p class="text-xs font-extrabold text-amber-600 uppercase">Pilihan 2</p>
             <div class="grid grid-cols-2 gap-2">
-              <input type="text" id="editUniv2" placeholder="Univ 2" required class="bg-white border border-slateSubtle rounded-lg px-3 py-2 text-xs font-semibold">
-              <input type="text" id="editJurusan2" placeholder="Jurusan 2" required class="bg-white border border-slateSubtle rounded-lg px-3 py-2 text-xs font-semibold">
+              <input type="text" id="editUniv2" placeholder="Univ 2" class="bg-white border border-slateSubtle rounded-lg px-3 py-2 text-xs font-semibold">
+              <input type="text" id="editJurusan2" placeholder="Jurusan 2" class="bg-white border border-slateSubtle rounded-lg px-3 py-2 text-xs font-semibold">
             </div>
           </div>
           <div class="flex gap-2 pt-2">
@@ -771,7 +775,7 @@
           <span id="quizSectionCode" class="shrink-0 min-w-[2.75rem] text-center rounded-lg bg-brand text-white font-black text-xs px-2 py-1.5">PU</span>
           <div class="min-w-0 flex-1">
             <p id="quizSectionName" class="text-xs font-extrabold text-navyDark leading-tight clamp-2">Penalaran Umum</p>
-            <p id="quizSectionInfo" class="text-[11px] font-semibold text-slateText mt-0.5"></p>
+            <p id="quizSectionInfo" class="text-xs font-semibold text-slateText mt-0.5"></p>
           </div>
         </div>
       </div>
@@ -822,7 +826,7 @@
           </div>
           <p id="quizSheetInfo" class="text-xs font-semibold text-slateText mt-1 mb-3"></p>
           <div id="numberGrid" class="grid grid-cols-6 sm:grid-cols-8 gap-2"></div>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3.5 text-[11px] font-bold text-slateText">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3.5 text-xs font-bold text-slateText">
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand"></span> Sudah dijawab</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 bg-creamWhite"></span> Belum dijawab</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-accent bg-brandLight"></span> Soal ini</span>
@@ -840,7 +844,7 @@
         <div class="flex items-center gap-4">
           <div class="w-20 h-20 rounded-full bg-brandLight border-4 border-brand flex flex-col items-center justify-center shrink-0">
             <span id="resultScore" class="font-poppins font-black text-2xl text-brand leading-none">0</span>
-            <span class="text-[10px] font-bold text-slateText mt-0.5">dari 100</span>
+            <span class="text-xs font-bold text-slateText mt-0.5">dari 100</span>
           </div>
           <div class="min-w-0">
             <p class="text-xs font-bold text-slateText">Hasil tes</p>
@@ -849,7 +853,7 @@
           </div>
         </div>
         <p id="resultMessage" class="mt-3 text-sm font-semibold text-slateBlue bg-creamWhite border border-slateSubtle rounded-xl p-3"></p>
-        <p id="resultBobotNote" class="hidden mt-2 text-[11px] text-slateText font-semibold leading-relaxed"><i class="fa-solid fa-scale-balanced mr-1 text-brand"></i>Skor dihitung berbobot: soal yang lebih sulit bernilai lebih besar, jadi skor tidak sama dengan jumlah benar dibagi total soal.</p>
+        <p id="resultBobotNote" class="hidden mt-2 text-xs text-slateText font-semibold leading-relaxed"><i class="fa-solid fa-scale-balanced mr-1 text-brand"></i>Skor dihitung berbobot: soal yang lebih sulit bernilai lebih besar, jadi skor tidak sama dengan jumlah benar dibagi total soal.</p>
         <div id="resultRincian" class="hidden mt-3 space-y-2.5"></div>
       </div>
 
@@ -860,9 +864,9 @@
       <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slateSubtle shadow-card space-y-4">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <p class="text-[11px] font-extrabold text-brand uppercase tracking-wider">Pembahasan</p>
+            <p class="text-xs font-extrabold text-brand uppercase tracking-wider">Pembahasan</p>
             <h3 class="text-base font-extrabold text-navyDark">Soal <span id="reviewCurrentNo" class="text-brand">1</span> dari <span id="reviewTotalNo">30</span></h3>
-            <p id="reviewBobot" class="text-[11px] font-bold text-slateText mt-0.5"></p>
+            <p id="reviewBobot" class="text-xs font-bold text-slateText mt-0.5"></p>
           </div>
           <div id="reviewStatusBadge"></div>
         </div>
@@ -873,7 +877,7 @@
             <i class="fa-solid fa-chevron-down text-xs text-slateText chev"></i>
           </summary>
           <div class="px-4 pb-4">
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3 text-[11px] font-bold text-slateText">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3 text-xs font-bold text-slateText">
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-ok"></span> Benar</span>
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-500"></span> Salah</span>
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slateLight border border-slate-300"></span> Tidak dijawab</span>
@@ -922,14 +926,14 @@
         <button type="button" onclick="closeAdmin()" aria-label="Kembali" class="w-11 h-11 rounded-xl bg-white border border-slateSubtle hover:border-brand text-navyDark flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="min-w-0">
           <h2 id="adminJudul" class="font-poppins font-black text-lg text-navyDark leading-tight">Panel Admin</h2>
-          <p id="adminSubjudul" class="text-[11px] font-semibold text-slateText">Hanya melihat data. Perubahan dilakukan langsung di spreadsheet.</p>
+          <p id="adminSubjudul" class="text-xs font-semibold text-slateText">Hanya melihat data. Perubahan dilakukan langsung di spreadsheet.</p>
         </div>
         <button type="button" onclick="muatAdminTab(adminTabAktif, true)" aria-label="Muat ulang" title="Muat ulang" class="ml-auto w-11 h-11 rounded-xl bg-white border border-slateSubtle hover:border-brand text-brand flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-rotate"></i></button>
       </div>
       <div id="adminTabs" class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-slateSubtle" role="tablist">
         <button type="button" data-atab="ringkasan" onclick="muatAdminTab('ringkasan')" class="atab-btn h-11 rounded-xl text-xs font-extrabold cursor-pointer">Ringkasan</button>
         <button type="button" data-atab="siswa" onclick="muatAdminTab('siswa')" class="atab-btn h-11 rounded-xl text-xs font-extrabold cursor-pointer">Siswa</button>
-        <button type="button" data-atab="laporan" onclick="muatAdminTab('laporan')" class="atab-btn h-11 rounded-xl text-xs font-extrabold cursor-pointer">Laporan Soal <span id="atabLaporanBadge" class="hidden ml-1 bg-red-500 text-white rounded-full px-1.5 py-0.5 text-[10px]"></span></button>
+        <button type="button" data-atab="laporan" onclick="muatAdminTab('laporan')" class="atab-btn h-11 rounded-xl text-xs font-extrabold cursor-pointer">Laporan Soal <span id="atabLaporanBadge" class="hidden ml-1 bg-red-500 text-white rounded-full px-1.5 py-0.5 text-xs"></span></button>
       </div>
       <div id="adminBody" class="space-y-4"></div>
     </div>
@@ -959,9 +963,8 @@
       </div>
       
       <div class="mb-5 pt-2 pr-12">
-        <h2 id="authTitle" class="text-2xl font-black text-navyDark">Portal Belajar UTBK</h2>
-        <p class="text-xs text-slateText font-semibold mt-1"><span data-app="nama">LockIn <span class="text-brand">Edu</span></span><span data-app="mitra"></span></p>
-        <p class="text-[11px] text-slateText font-medium mt-0.5" data-app="tagline">Focus. Master. Conquer.</p>
+        <h2 id="authTitle" class="text-2xl font-black text-navyDark">Masuk</h2>
+        <p id="authSub" class="text-sm text-slateText font-semibold mt-1">Lanjutkan belajarmu.</p>
       </div>
 
       <div id="authAlertBox" class="hidden mb-4 p-3.5 rounded-xl text-xs font-bold flex items-start gap-2.5"></div>
@@ -987,7 +990,7 @@
           <span>Masuk ke Portal Belajar</span>
           <i class="fa-solid fa-arrow-right"></i>
         </button>
-        <p class="text-center text-[11px] text-slateText pt-1">
+        <p class="text-center text-xs text-slateText pt-1">
           Belum punya akun? <button type="button" onclick="switchAuthTab('register')" class="text-brand font-extrabold hover:underline cursor-pointer">Daftar di sini dulu</button>
         </p>
       </form>
@@ -1004,7 +1007,7 @@
         <div>
           <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">No. WhatsApp</label>
           <input type="tel" id="regWa" inputmode="tel" placeholder="081234567890" required autocomplete="tel" class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
-          <p class="text-[11px] text-slateText font-medium mt-1">Gunakan nomor yang aktif. Contoh: 081234567890</p>
+          <p class="text-xs text-slateText font-medium mt-1">Gunakan nomor yang aktif. Contoh: 081234567890</p>
         </div>
         <div>
           <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Jenis Kelamin</label>
@@ -1030,7 +1033,7 @@
     </div>
   </div>
 
-  <footer id="appFooter" class="text-center px-4 py-5 pb-24 md:pb-5 border-t border-slateSubtle text-[11px] text-slateText bg-white">
+  <footer id="appFooter" class="text-center px-4 py-5 pb-24 md:pb-5 border-t border-slateSubtle text-xs text-slateText bg-white">
     &copy; 2026 <strong class="text-navyDark" data-app="nama">LockIn <span class="text-brand">Edu</span></strong><span data-app="mitra"></span>. All rights reserved. <span data-app="tagline">Focus. Master. Conquer.</span>
   </footer>
 
@@ -1063,7 +1066,7 @@
       <p id="paketInfo" class="text-xs font-semibold text-slateText mt-1 leading-relaxed"></p>
       <p id="paketPromo" class="hidden mt-3 text-xs font-extrabold text-amber-800 bg-accentLight border border-accent/40 rounded-xl px-3.5 py-2.5"></p>
       <div id="paketList" class="mt-4 space-y-3"></div>
-      <p id="paketCatatan" class="mt-4 text-[11px] font-semibold text-slateText leading-relaxed"></p>
+      <p id="paketCatatan" class="mt-4 text-xs font-semibold text-slateText leading-relaxed"></p>
       <button type="button" id="btnCekAkses" onclick="cekAksesUlang()" class="mt-3 w-full h-11 rounded-xl bg-slateLight hover:bg-slateSubtle text-navyDark font-bold text-sm cursor-pointer disabled:opacity-60">Sudah bayar? Cek status akses</button>
     </div>
   </div>
@@ -1588,6 +1591,8 @@
 
     function switchAuthTab(tab) {
       hideAuthAlert();
+      document.getElementById('authTitle').innerText = tab === 'login' ? 'Masuk' : 'Daftar akun';
+      document.getElementById('authSub').innerText = tab === 'login' ? 'Lanjutkan belajarmu.' : 'Gratis. Langkah 1 dari 2.';
       if (tab === 'login') {
         document.getElementById('formLogin').classList.remove('hidden');
         document.getElementById('formRegister').classList.add('hidden');
@@ -1799,6 +1804,7 @@
       
       document.getElementById('dashPilihan1').innerText = p1;
       document.getElementById('dashPilihan2').innerText = p2;
+      document.getElementById('dashPilihan2').closest('p').classList.toggle('hidden', p2 === '-');
 
       renderKartuAkses();
       renderLatsoSubtesList();
@@ -1848,7 +1854,7 @@
     function hargaPaket(p) { return promoAktif() && p.hargaPromo ? p.hargaPromo : p.harga; }
 
     function chipPaket(tingkat) {
-      return `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-accentLight text-amber-800 border border-accent/40"><i class="fa-solid fa-lock"></i> Paket ${escapeHtml(namaPaketMinimal(tingkat))}</span>`;
+      return `<span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-accentLight text-amber-800 border border-accent/40"><i class="fa-solid fa-lock"></i> Paket ${escapeHtml(namaPaketMinimal(tingkat))}</span>`;
     }
 
     // Status terbaru dari server. Mengembalikan true kalau hak aksesnya berubah.
@@ -1977,7 +1983,7 @@
         if (!items.length) return;
 
         const head = document.createElement('p');
-        head.className = "text-[11px] font-extrabold text-slateText uppercase tracking-wider pt-1 px-1";
+        head.className = "text-xs font-extrabold text-slateText uppercase tracking-wider pt-1 px-1";
         head.innerText = g.judul;
         box.appendChild(head);
 
@@ -1998,7 +2004,7 @@
               <span class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-xs text-slateText font-semibold">
                 <span class="flex items-center gap-1">${dots}</span>
                 <span>${doneCount === 0 ? `${st.drillPacks.length} paket latihan` : `${doneCount}/${st.drillPacks.length} paket selesai`}</span>
-                ${doneCount > 0 ? `<span class="text-[11px] font-extrabold text-amber-800 bg-accentLight border border-accent/40 px-2 py-0.5 rounded-md">Terbaik ${best}</span>` : ''}
+                ${doneCount > 0 ? `<span class="text-xs font-extrabold text-amber-800 bg-accentLight border border-accent/40 px-2 py-0.5 rounded-md">Terbaik ${best}</span>` : ''}
                 ${st.drillPacks.every(dp => butuhPaket(dp.packId)) ? chipPaket(tingkatPerlu(st.drillPacks[0].packId)) : st.drillPacks.every(dp => jadwalInfo(dp.packId).state !== 'terbuka') ? jadwalChip(st.drillPacks[0].packId) : ''}
               </span>
             </span>
@@ -2030,8 +2036,8 @@
         const perluPaket = butuhPaket(dp.packId);
         const chip = perluPaket ? chipPaket(tingkatPerlu(dp.packId)) : jadwalChip(dp.packId);
         const badgeHTML = done
-          ? `<span class="text-[11px] font-extrabold text-emerald-800 bg-okLight px-2.5 py-1 rounded-lg mb-1.5 inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Selesai • Skor ${done.skor}</span>`
-          : `<span class="text-[11px] font-bold text-slateText bg-slateLight px-2.5 py-1 rounded-lg mb-1.5 inline-block">Belum dikerjakan</span>`;
+          ? `<span class="text-xs font-extrabold text-emerald-800 bg-okLight px-2.5 py-1 rounded-lg mb-1.5 inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Selesai • Skor ${done.skor}</span>`
+          : `<span class="text-xs font-bold text-slateText bg-slateLight px-2.5 py-1 rounded-lg mb-1.5 inline-block">Belum dikerjakan</span>`;
 
         const div = document.createElement('div');
         div.className = "bg-white p-4 sm:p-5 rounded-2xl border border-slateSubtle shadow-card flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3.5";
@@ -2070,7 +2076,7 @@
         div.className = "bg-white p-5 rounded-2xl border border-slateSubtle hover:border-brand shadow-card transition flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3";
         div.innerHTML = `
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand bg-brandLight px-2.5 py-0.5 rounded-md mb-1 inline-block">Modul ${idx + 1}</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand bg-brandLight px-2.5 py-0.5 rounded-md mb-1 inline-block">Modul ${idx + 1}</span>
             <h4 class="font-extrabold text-navyDark text-base">${st.nama}</h4>
             <p class="text-xs text-slateText">PPT Ringkasan Materi Per Bab</p>
           </div>
@@ -2110,7 +2116,7 @@
             div.className = "bg-white p-5 rounded-2xl border border-slateSubtle shadow-card flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3";
             div.innerHTML = `
               <div class="min-w-0 flex-1">
-                <span class="text-[10px] font-bold text-brand bg-brandLight px-2.5 py-0.5 rounded-md mb-1 inline-block">${escapeHtml(b.jumlahSlides || 'Slides')}</span>
+                <span class="text-xs font-bold text-brand bg-brandLight px-2.5 py-0.5 rounded-md mb-1 inline-block">${escapeHtml(b.jumlahSlides || 'Slides')}</span>
                 <h4 class="font-extrabold text-navyDark text-sm">${escapeHtml(b.judul)}</h4>
                 <p class="text-xs text-slateText mt-0.5">${escapeHtml(b.deskripsi || '')}</p>
               </div>
@@ -2266,10 +2272,10 @@
         div.innerHTML = `
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="text-[10px] font-extrabold uppercase bg-brandLight text-brand px-2.5 py-0.5 rounded-md">${escapeHtml(s.week)}</span>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md ${isSelesai ? 'bg-okLight text-emerald-800' : 'bg-accentLight text-amber-800'}">${escapeHtml(s.status)}</span>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md ${isOffline ? 'bg-amber-100 text-amber-900' : 'bg-slateLight text-slateText'}">${isOffline ? 'Offline' : 'Online'}</span>
-              ${s.dipilih ? '<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-md bg-okLight text-emerald-800"><i class="fa-solid fa-check mr-1"></i>Kelas pilihanmu</span>' : ''}
+              <span class="text-xs font-extrabold uppercase bg-brandLight text-brand px-2.5 py-0.5 rounded-md">${escapeHtml(s.week)}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${isSelesai ? 'bg-okLight text-emerald-800' : 'bg-accentLight text-amber-800'}">${escapeHtml(s.status)}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${isOffline ? 'bg-amber-100 text-amber-900' : 'bg-slateLight text-slateText'}">${isOffline ? 'Offline' : 'Online'}</span>
+              ${s.dipilih ? '<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-okLight text-emerald-800"><i class="fa-solid fa-check mr-1"></i>Kelas pilihanmu</span>' : ''}
             </div>
             <h4 class="font-extrabold text-navyDark text-base">${escapeHtml(s.topik)}</h4>
             <p class="text-xs text-slateText mt-0.5"><i class="fa-regular fa-clock mr-1"></i> ${escapeHtml(s.jadwal)}</p>
@@ -2330,11 +2336,11 @@
             <span class="font-semibold">Skor Terakhir:</span>
             <span class="font-black text-brand text-base font-poppins">${attemptData.skor} / 100</span>
           </div>
-          <div class="flex justify-between items-center text-slateText text-[11px]">
+          <div class="flex justify-between items-center text-slateText text-xs">
             <span>Mulai / Selesai:</span>
             <span class="font-semibold">${attemptData.waktuMulai || '-'} s.d. ${attemptData.waktuSelesai || '-'}</span>
           </div>
-          <div class="flex justify-between items-center text-slateText text-[11px]">
+          <div class="flex justify-between items-center text-slateText text-xs">
             <span>Durasi Pengerjaan:</span>
             <span class="font-semibold text-brand">${attemptData.waktuPengerjaan || '-'}</span>
           </div>
@@ -2752,7 +2758,7 @@
       return `<div class="bg-white rounded-2xl border border-slateSubtle shadow-card p-4">
         <div class="w-9 h-9 rounded-xl ${warna} flex items-center justify-center text-sm mb-2"><i class="fa-solid ${ikon}"></i></div>
         <p class="font-poppins font-black text-2xl text-navyDark leading-none">${escapeHtml(angka)}</p>
-        <p class="text-[11px] font-bold text-slateText mt-1">${escapeHtml(label)}</p></div>`;
+        <p class="text-xs font-bold text-slateText mt-1">${escapeHtml(label)}</p></div>`;
     }
 
     function renderAdminRingkasan(r) {
@@ -2764,7 +2770,7 @@
         <div class="py-3 border-b border-slateSubtle last:border-0">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0"><p class="text-sm font-extrabold text-navyDark leading-snug">${escapeHtml(p.subtes || p.paket)}</p>
-            <p class="text-[11px] font-semibold text-slateText">${escapeHtml(p.paket)} • ${escapeHtml(p.kategori)} • ${p.jumlah}x dikerjakan</p></div>
+            <p class="text-xs font-semibold text-slateText">${escapeHtml(p.paket)} • ${escapeHtml(p.kategori)} • ${p.jumlah}x dikerjakan</p></div>
             <span class="shrink-0 text-sm font-black ${p.rata >= 70 ? 'text-emerald-600' : (p.rata >= 50 ? 'text-amber-600' : 'text-red-600')}">${p.rata}</span>
           </div>
           <div class="mt-1.5 h-1.5 bg-slateLight rounded-full overflow-hidden"><div class="h-full bg-brand rounded-full" style="width:${Math.round(p.jumlah / maks * 100)}%"></div></div>
@@ -2782,7 +2788,7 @@
         </div>
         <div class="bg-white rounded-3xl border border-slateSubtle shadow-card p-4 sm:p-5">
           <p class="text-xs font-extrabold text-brand uppercase tracking-wider">Rata-rata skor per paket</p>
-          <p class="text-[11px] font-semibold text-slateText mb-1">Diurutkan dari yang paling sering dikerjakan.</p>
+          <p class="text-xs font-semibold text-slateText mb-1">Diurutkan dari yang paling sering dikerjakan.</p>
           ${baris || '<p class="text-xs font-semibold text-slateText py-4">Belum ada data.</p>'}
         </div>`;
     }
@@ -2814,7 +2820,7 @@
             </select>
             <button type="button" onclick="unduhSiswaCsv()" class="h-11 px-4 rounded-xl border-2 border-brand text-brand hover:bg-brandLight font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"><i class="fa-solid fa-download"></i> CSV</button>
           </div>
-          <p id="adminSiswaCount" class="text-[11px] font-bold text-slateText"></p>
+          <p id="adminSiswaCount" class="text-xs font-bold text-slateText"></p>
         </div>
         <div id="adminSiswaList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>`;
       document.getElementById('adminCari').addEventListener('input', e => { adminCari = e.target.value; isiDaftarSiswa(); });
@@ -2837,19 +2843,19 @@
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <p class="text-sm font-extrabold text-navyDark truncate">${escapeHtml(s.nama || s.email)}</p>
-              <p class="text-[11px] font-semibold text-slateText truncate">${escapeHtml([s.kelas, s.asalSekolah].filter(Boolean).join(' • ') || '-')}</p>
-              <p class="text-[11px] font-semibold text-slateText truncate">${escapeHtml([s.univ1, s.jurusan1].filter(Boolean).join(' - ') || 'Target belum diisi')}</p>
-              <p class="text-[11px] font-bold mt-0.5 ${s.aksesAktif ? 'text-emerald-700' : 'text-slateText'}">Paket ${escapeHtml(namaPaket(s.paketAkses))}${s.aktifSampai && !s.aksesAktif ? ' (berakhir)' : ''}</p>
+              <p class="text-xs font-semibold text-slateText truncate">${escapeHtml([s.kelas, s.asalSekolah].filter(Boolean).join(' • ') || '-')}</p>
+              <p class="text-xs font-semibold text-slateText truncate">${escapeHtml([s.univ1, s.jurusan1].filter(Boolean).join(' - ') || 'Target belum diisi')}</p>
+              <p class="text-xs font-bold mt-0.5 ${s.aksesAktif ? 'text-emerald-700' : 'text-slateText'}">Paket ${escapeHtml(namaPaket(s.paketAkses))}${s.aktifSampai && !s.aksesAktif ? ' (berakhir)' : ''}</p>
             </div>
             <div class="text-right shrink-0">
               <p class="font-black text-lg leading-none ${skorCls}">${s.skorTerakhir == null ? '-' : s.skorTerakhir}</p>
-              <p class="text-[10px] font-bold text-slateText mt-1">${s.jumlahTes} tes</p>
+              <p class="text-xs font-bold text-slateText mt-1">${s.jumlahTes} tes</p>
             </div>
           </div>`;
         b.onclick = () => bukaDetailSiswa(s);
         box.appendChild(b);
       });
-      if (list.length > 200) box.insertAdjacentHTML('beforeend', '<p class="md:col-span-2 text-center text-[11px] font-bold text-slateText py-2">Menampilkan 200 pertama. Gunakan pencarian untuk menyaring, atau unduh CSV untuk semuanya.</p>');
+      if (list.length > 200) box.insertAdjacentHTML('beforeend', '<p class="md:col-span-2 text-center text-xs font-bold text-slateText py-2">Menampilkan 200 pertama. Gunakan pencarian untuk menyaring, atau unduh CSV untuk semuanya.</p>');
     }
 
     function csvSel(v) {
@@ -2900,7 +2906,7 @@
         el.innerHTML = `<p class="text-xs font-extrabold text-brand uppercase tracking-wider mb-2">Riwayat tes (${h.length})</p>` + (h.length ? h.map(x => `
           <div class="flex items-center justify-between gap-3 py-2.5 border-b border-slateSubtle last:border-0">
             <div class="min-w-0"><p class="text-xs font-extrabold text-navyDark leading-snug">${escapeHtml(x.subtes)}</p>
-            <p class="text-[11px] font-semibold text-slateText">${escapeHtml(x.kategori)} • ${escapeHtml(x.waktu)} • ${x.benar}/${x.total} benar • ${escapeHtml(x.waktuPengerjaan)}</p></div>
+            <p class="text-xs font-semibold text-slateText">${escapeHtml(x.kategori)} • ${escapeHtml(x.waktu)} • ${x.benar}/${x.total} benar • ${escapeHtml(x.waktuPengerjaan)}</p></div>
             <span class="shrink-0 font-black text-base ${x.skor >= 70 ? 'text-emerald-600' : (x.skor >= 50 ? 'text-amber-600' : 'text-red-600')}">${x.skor}</span>
           </div>`).join('') : '<p class="text-xs font-semibold text-slateText">Belum ada tes yang diselesaikan.</p>');
       } catch (e) {
@@ -2928,15 +2934,15 @@
           <div class="bg-white rounded-2xl border border-slateSubtle shadow-card p-4 space-y-2">
             <div class="flex items-start justify-between gap-2">
               <p class="text-sm font-extrabold text-navyDark leading-snug">${escapeHtml(l.alasan)}</p>
-              <span class="shrink-0 rounded-lg px-2 py-1 text-[10px] font-extrabold ${warna[l.status] || warna.Ditolak}">${escapeHtml(l.status)}</span>
+              <span class="shrink-0 rounded-lg px-2 py-1 text-xs font-extrabold ${warna[l.status] || warna.Ditolak}">${escapeHtml(l.status)}</span>
             </div>
-            <p class="text-[11px] font-bold text-brand">${escapeHtml(l.soalId)} • ${escapeHtml(l.paket || '-')} • ${escapeHtml(l.konteks || '')}</p>
+            <p class="text-xs font-bold text-brand">${escapeHtml(l.soalId)} • ${escapeHtml(l.paket || '-')} • ${escapeHtml(l.konteks || '')}</p>
             ${l.pertanyaan ? `<p class="text-xs font-medium text-slateText leading-relaxed bg-creamWhite rounded-xl px-3 py-2 border border-slateSubtle">${escapeHtml(l.pertanyaan)}${l.pertanyaan.length >= 140 ? '...' : ''}</p>` : ''}
             ${l.catatan ? `<p class="text-xs font-semibold text-navyDark"><i class="fa-regular fa-comment mr-1.5 text-slateText"></i>${escapeHtml(l.catatan)}</p>` : ''}
             ${l.catatanAdmin ? `<p class="text-xs font-semibold text-emerald-800 bg-okLight rounded-xl px-3 py-2">Catatan admin: ${escapeHtml(l.catatanAdmin)}</p>` : ''}
-            <p class="text-[11px] font-semibold text-slateText">${escapeHtml(l.siswa)} • ${escapeHtml(l.waktu)}</p>
+            <p class="text-xs font-semibold text-slateText">${escapeHtml(l.siswa)} • ${escapeHtml(l.waktu)}</p>
           </div>`).join('')}</div>` : '<p class="bg-white rounded-3xl border border-slateSubtle p-8 text-center text-sm font-semibold text-slateText">Belum ada laporan di kategori ini.</p>'}
-        <p class="text-[11px] font-semibold text-slateText text-center">Status dan catatan admin diubah langsung di sheet <b>LaporanSoal</b>.</p>`;
+        <p class="text-xs font-semibold text-slateText text-center">Status dan catatan admin diubah langsung di sheet <b>LaporanSoal</b>.</p>`;
     }
 
     // ===== Lapor soal =====
@@ -3175,9 +3181,9 @@
         const kepala = document.createElement('div');
         kepala.className = 'flex items-center gap-2 mb-2';
         kepala.innerHTML = `
-          <span class="shrink-0 min-w-[2.5rem] text-center rounded-lg ${sedangDi ? 'bg-brand text-white' : 'bg-brandLight text-brand'} font-black text-[11px] px-2 py-1">${escapeHtml(s.kode)}</span>
+          <span class="shrink-0 min-w-[2.5rem] text-center rounded-lg ${sedangDi ? 'bg-brand text-white' : 'bg-brandLight text-brand'} font-black text-xs px-2 py-1">${escapeHtml(s.kode)}</span>
           <span class="min-w-0 flex-1 text-xs font-extrabold text-navyDark leading-tight">${escapeHtml(s.nama)}</span>
-          <span class="shrink-0 text-[11px] font-bold ${terjawab === jumlah ? 'text-emerald-700' : 'text-slateText'}">${terjawab}/${jumlah}</span>`;
+          <span class="shrink-0 text-xs font-bold ${terjawab === jumlah ? 'text-emerald-700' : 'text-slateText'}">${terjawab}/${jumlah}</span>`;
         const grid = document.createElement('div');
         grid.className = gridClass;
         for (let i = s.mulai; i <= s.akhir; i++) grid.appendChild(buatTombol(i, i - s.mulai + 1));
@@ -3463,7 +3469,7 @@
       box.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <p class="font-extrabold text-sm text-navyDark">Nilai per subtes</p>
-          <span class="text-[11px] font-bold text-amber-800 bg-accentLight border border-accent/40 px-2.5 py-1 rounded-lg">Estimasi skala UTBK: <b>${est}</b> <span class="font-semibold">(200–800)</span></span>
+          <span class="text-xs font-bold text-amber-800 bg-accentLight border border-accent/40 px-2.5 py-1 rounded-lg">Estimasi skala UTBK: <b>${est}</b> <span class="font-semibold">(200–800)</span></span>
         </div>
         ${rincian.map(r => `
           <div>
@@ -3473,7 +3479,7 @@
             </div>
             <div class="h-2 w-full bg-slateLight rounded-full overflow-hidden"><div class="h-full ${warna(Number(r.skor) || 0)} rounded-full" style="width: ${Math.max(0, Math.min(100, Number(r.skor) || 0))}%"></div></div>
           </div>`).join('')}
-        <p class="text-[11px] text-slateText font-medium leading-relaxed">Skor akhir adalah rata-rata nilai semua subtes. Estimasi skala UTBK hanya perkiraan kasar: UTBK asli memakai IRT dengan parameter yang tidak dipublikasikan.</p>
+        <p class="text-xs text-slateText font-medium leading-relaxed">Skor akhir adalah rata-rata nilai semua subtes. Estimasi skala UTBK hanya perkiraan kasar: UTBK asli memakai IRT dengan parameter yang tidak dipublikasikan.</p>
       `;
     }
 
@@ -3635,9 +3641,9 @@
         const kepala = document.createElement('div');
         kepala.className = 'flex items-center gap-2 mb-2';
         kepala.innerHTML = `
-          <span class="shrink-0 min-w-[2.5rem] text-center rounded-lg bg-brandLight text-brand font-black text-[11px] px-2 py-1">${escapeHtml(s.kode)}</span>
+          <span class="shrink-0 min-w-[2.5rem] text-center rounded-lg bg-brandLight text-brand font-black text-xs px-2 py-1">${escapeHtml(s.kode)}</span>
           <span class="min-w-0 flex-1 text-xs font-extrabold text-navyDark leading-tight">${escapeHtml(s.nama)}</span>
-          <span class="shrink-0 text-[11px] font-bold text-emerald-700">${benar}/${jumlah} benar</span>`;
+          <span class="shrink-0 text-xs font-bold text-emerald-700">${benar}/${jumlah} benar</span>`;
         const grid = document.createElement('div');
         grid.className = gridClass;
         for (let i = s.mulai; i <= s.akhir; i++) grid.appendChild(buatTombol(i));
@@ -3705,14 +3711,14 @@
         item.innerHTML = `
           <div class="w-14 h-14 rounded-2xl border ${warna} flex flex-col items-center justify-center shrink-0">
             <span class="font-poppins font-black text-lg leading-none">${skor}</span>
-            <span class="text-[9px] font-bold opacity-70 mt-0.5">SKOR</span>
+            <span class="text-[11px] font-bold opacity-70 mt-0.5">SKOR</span>
           </div>
           <div class="min-w-0 flex-1">
             <p class="font-extrabold text-navyDark text-sm leading-snug">${escapeHtml(res.subtes)}</p>
             <p class="text-xs text-slateText font-semibold mt-0.5">
               <b class="text-emerald-700">${escapeHtml(res.benar)} benar</b> dari ${escapeHtml(res.total)} soal <span class="mx-0.5">•</span> ${escapeHtml(res.waktu)}
             </p>
-            <p class="text-[11px] text-slateText mt-0.5">Durasi ${escapeHtml(res.waktuPengerjaan || '-')}</p>
+            <p class="text-xs text-slateText mt-0.5">Durasi ${escapeHtml(res.waktuPengerjaan || '-')}</p>
           </div>
           <button type="button" data-subtes="${escapeHtml(res.subtes)}" class="btn-pembahasan shrink-0 bg-brand hover:bg-brandDark text-white font-bold px-3.5 h-10 rounded-xl text-xs transition cursor-pointer">Pembahasan</button>
         `;
@@ -3808,7 +3814,7 @@
     // Chip kecil untuk daftar paket
     function jadwalChip(packId) {
       const info = jadwalInfo(packId);
-      const base = "inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg ";
+      const base = "inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg ";
       if (info.state === 'belum') return `<span class="${base} bg-accentLight text-amber-800 border border-accent/40"><i class="fa-solid fa-lock"></i> Dibuka ${info.buka ? fmtSingkat(info.buka) : 'nanti'}</span>`;
       if (info.state === 'tutup') return `<span class="${base} bg-slateLight text-slateText border border-slateSubtle"><i class="fa-solid fa-calendar-xmark"></i> Sudah ditutup</span>`;
       if (info.state === 'ditutup') return `<span class="${base} bg-red-50 text-red-700 border border-red-200"><i class="fa-solid fa-lock"></i> Sedang ditutup</span>`;
@@ -3847,7 +3853,7 @@
         const terkunci = jadwalInfo(pack).state !== 'terbuka';
         const done = findUserAttempt(judul);
         const chip = perluPaket ? chipPaket(tingkatPerlu(pack)) : jadwalChip(pack);
-        const selesai = done ? `<span class="text-[11px] font-extrabold text-emerald-800 bg-okLight px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Skor ${escapeHtml(done.skor)}</span>` : '';
+        const selesai = done ? `<span class="text-xs font-extrabold text-emerald-800 bg-okLight px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Skor ${escapeHtml(done.skor)}</span>` : '';
         const label = perluPaket ? 'Buka akses' : (done ? 'Pembahasan' : (terkunci ? 'Lihat jadwal' : 'Mulai'));
         const gembok = perluPaket || (terkunci && !done);
         const warna = perluPaket || !gembok ? 'bg-accent hover:bg-accentDark' : 'bg-slateLight hover:bg-slateSubtle';
