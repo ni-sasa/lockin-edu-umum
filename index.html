@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0D9488">
   <title>LockIn Edu - Focus. Master. Conquer.</title>
+  <meta name="description" content="Bimbel online UTBK-SNBT: latihan per subtes, tryout penuh, materi, dan kelas live bersama tutor. Mulai dari Mini Tryout gratis.">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +113,15 @@
         </div>
       </div>
 
+      <!-- Tombol untuk pengunjung yang belum login (hanya di halaman depan) -->
+      <nav id="guestNav" class="hidden items-center gap-1 sm:gap-2 shrink-0" aria-label="Menu halaman depan">
+        <a href="#tentang" class="hidden md:inline-flex h-11 px-3 items-center text-sm font-bold text-slateText hover:text-brand">Tentang</a>
+        <a href="#paket" class="hidden md:inline-flex h-11 px-3 items-center text-sm font-bold text-slateText hover:text-brand">Paket</a>
+        <a href="#tanya" class="hidden md:inline-flex h-11 px-3 items-center text-sm font-bold text-slateText hover:text-brand">Tanya jawab</a>
+        <button type="button" onclick="bukaAuth('login')" class="h-11 px-3 sm:px-4 rounded-xl text-sm font-extrabold text-navyDark hover:bg-slateLight cursor-pointer">Masuk</button>
+        <button type="button" onclick="bukaAuth('register')" class="h-11 px-4 rounded-xl text-sm font-extrabold bg-brand hover:bg-brandDark text-white cursor-pointer">Daftar</button>
+      </nav>
+
       <div id="userBadge" class="hidden flex items-center gap-2 shrink-0">
         <button type="button" id="btnAdmin" onclick="openAdmin()" class="hidden h-11 px-3.5 rounded-full bg-navyDark text-white hover:bg-slateBlue text-xs font-extrabold items-center gap-2 cursor-pointer transition">
           <i class="fa-solid fa-user-shield"></i><span id="btnAdminLabel" class="hidden sm:inline">Admin</span>
@@ -127,10 +137,117 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-grow">
+  <!-- 0. HALAMAN DEPAN (pengunjung yang belum login). Isi paket diambil dari APP.PAKET lewat renderLanding(). -->
+  <div id="landingSection" class="hidden w-full flex-grow">
+
+    <section class="bg-gradient-to-br from-navyDark via-slateBlue to-brand text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid md:grid-cols-2 gap-10 items-center">
+        <div class="min-w-0">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Latihan, tryout, dan kelas UTBK di satu tempat</h1>
+          <p class="mt-4 text-base sm:text-lg text-white/90 font-medium leading-relaxed">Mulai dari Mini Tryout gratis. Setelah selesai, kamu langsung melihat nilai tiap subtes dan tahu mana yang perlu dilatih dulu.</p>
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="bukaAuth('register')" class="h-12 px-6 rounded-xl bg-accent hover:bg-accentDark text-navyDark font-extrabold text-base cursor-pointer">Coba Mini Tryout gratis</button>
+            <a href="#paket" class="h-12 px-6 rounded-xl border border-white/40 hover:bg-white/10 text-white font-bold text-base flex items-center justify-center">Lihat paket</a>
+          </div>
+          <p class="mt-3 text-sm text-white/80 font-semibold">70 soal, 90 menit, lengkap dengan pembahasan.</p>
+        </div>
+
+        <div class="bg-white text-navyDark rounded-3xl p-5 sm:p-6 min-w-0 shadow-2xl">
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-slateText">Contoh hasil Mini Tryout</p>
+              <p class="text-sm font-semibold text-slateText">41 dari 70 soal benar</p>
+            </div>
+            <p class="font-poppins font-extrabold text-5xl text-brand leading-none">59</p>
+          </div>
+          <div id="landingContoh" class="mt-5 space-y-3"></div>
+          <p class="mt-5 text-sm font-bold bg-accentLight text-amber-900 rounded-xl px-4 py-3">Latih dulu: Penalaran Matematika dan Pengetahuan Kuantitatif</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="bg-white scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Tentang <span data-app="nama">LockIn Edu</span></h2>
+        <p class="mt-3 text-base text-slateBlue font-medium leading-relaxed max-w-2xl">Bimbel online untuk siswa kelas 12 dan gap year yang bersiap menghadapi UTBK-SNBT. Kamu bisa berlatih sendiri sesuai waktumu, atau belajar bersama tutor lewat kelas live.</p>
+        <dl class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7">
+          <div class="border-t-2 border-brand pt-4">
+            <dt class="font-poppins font-extrabold text-lg">Latihan per subtes</dt>
+            <dd class="mt-1.5 text-sm text-slateText font-semibold leading-relaxed">14 paket berisi 320 soal. Setiap soal ada pembahasannya, jadi kamu tahu letak salahnya.</dd>
+          </div>
+          <div class="border-t-2 border-brand pt-4">
+            <dt class="font-poppins font-extrabold text-lg">Tryout Penuh</dt>
+            <dd class="mt-1.5 text-sm text-slateText font-semibold leading-relaxed"><span id="landingJumlahTo">5</span> tryout, masing-masing 160 soal dalam 195 menit seperti UTBK.</dd>
+          </div>
+          <div class="border-t-2 border-brand pt-4">
+            <dt class="font-poppins font-extrabold text-lg">Materi ringkas</dt>
+            <dd class="mt-1.5 text-sm text-slateText font-semibold leading-relaxed">21 materi PPT yang bisa dibuka langsung di web, dikelompokkan per subtes.</dd>
+          </div>
+          <div class="border-t-2 border-brand pt-4">
+            <dt class="font-poppins font-extrabold text-lg">Kelas live</dt>
+            <dd class="mt-1.5 text-sm text-slateText font-semibold leading-relaxed">7 kelas bersama tutor, satu untuk tiap subtes. Rekamannya bisa ditonton lagi.</dd>
+          </div>
+        </dl>
+
+        <h3 class="mt-12 text-lg font-extrabold">7 subtes yang kamu pelajari</h3>
+        <ul id="landingSubtes" class="mt-3 flex flex-wrap gap-2"></ul>
+      </div>
+    </section>
+
+    <section class="bg-brandLight">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Cara mulainya</h2>
+        <ol class="mt-7 grid md:grid-cols-3 gap-6 md:gap-8">
+          <li class="flex md:block gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-poppins font-extrabold flex items-center justify-center">1</span>
+            <div class="md:mt-3"><p class="font-extrabold text-base">Daftar akun gratis</p><p class="mt-1 text-sm text-slateBlue font-medium leading-relaxed">Isi data diri dan kampus tujuanmu. Belum perlu bayar.</p></div>
+          </li>
+          <li class="flex md:block gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-poppins font-extrabold flex items-center justify-center">2</span>
+            <div class="md:mt-3"><p class="font-extrabold text-base">Kerjakan Mini Tryout</p><p class="mt-1 text-sm text-slateBlue font-medium leading-relaxed">Lihat nilaimu di tiap subtes dan baca pembahasannya.</p></div>
+          </li>
+          <li class="flex md:block gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-poppins font-extrabold flex items-center justify-center">3</span>
+            <div class="md:mt-3"><p class="font-extrabold text-base">Pilih paket kalau cocok</p><p class="mt-1 text-sm text-slateBlue font-medium leading-relaxed">Pesan lewat WhatsApp. Akses dibuka setelah pembayaranmu dicek admin.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="paket" class="bg-white scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Pilihan paket</h2>
+        <p class="mt-2 text-base text-slateBlue font-medium">Sekali bayar, tanpa tagihan bulanan.</p>
+        <p id="landingPromo" class="hidden mt-4 text-sm font-extrabold text-amber-900 bg-accentLight rounded-xl px-4 py-3"></p>
+        <div id="landingPaket" class="mt-7 grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <section id="tanya" class="bg-creamWhite border-t border-slateSubtle scroll-mt-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Tanya jawab</h2>
+        <div id="landingTanya" class="mt-5 divide-y divide-slateSubtle border-y border-slateSubtle"></div>
+      </div>
+    </section>
+
+    <section class="bg-navyDark text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Cek dulu kemampuanmu, gratis</h2>
+          <p class="mt-2 text-base text-white/80 font-medium">Daftar, lalu langsung kerjakan Mini Tryout.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <button type="button" onclick="bukaAuth('register')" class="h-12 px-6 rounded-xl bg-accent hover:bg-accentDark text-navyDark font-extrabold text-base cursor-pointer">Daftar gratis</button>
+          <a id="landingWa" href="#" target="_blank" rel="noopener noreferrer" class="hidden h-12 px-6 rounded-xl border border-white/40 hover:bg-white/10 font-bold text-base items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> Tanya admin</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main id="mainArea" class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-grow">
 
     <!-- 1. AUTH CONTAINER -->
-    <div id="authSection" class="max-w-md mx-auto my-8 bg-white p-7 sm:p-8 rounded-3xl border border-slateSubtle shadow-card relative overflow-hidden">
+    <div id="authSection" class="hidden max-w-md mx-auto my-8 bg-white p-7 sm:p-8 rounded-3xl border border-slateSubtle shadow-card relative overflow-hidden">
       <div class="grid grid-cols-3 h-1.5 absolute top-0 inset-x-0">
         <div class="bg-brand"></div>
         <div class="bg-ok"></div>
@@ -208,6 +325,7 @@
           <i class="fa-solid fa-arrow-right"></i>
         </button>
       </form>
+      <a href="#" onclick="event.preventDefault(); kembaliKeDepan()" class="mt-4 h-11 flex items-center justify-center gap-2 text-sm font-bold text-slateText hover:text-brand"><i class="fa-solid fa-arrow-left text-xs"></i> Info bimbel dan paket</a>
     </div>
 
     <!-- 2. FORM PENDAFTARAN PROFIL SISWA -->
@@ -1150,7 +1268,7 @@
         currentUser = null;
         localStorage.removeItem(APP.KUNCI + "_user");
         setAuthToken(null);
-        showAuthForm();
+        ruteTamu();
         if (!APP.API_URL) showAuthAlert("Server belum disambungkan. Isi API_URL di bagian PENGATURAN pada index.html.", "error");
       }
     });
@@ -1251,7 +1369,109 @@
       return s.indexOf('62') === 0 ? '0' + s.slice(2) : s;
     }
 
+    // ==================== HALAMAN DEPAN ====================
+    // Alamat: "#masuk" = login, "#daftar" = daftar akun, selain itu = halaman depan.
+    // Contoh link untuk bio TikTok yang langsung ke pendaftaran: https://alamat-web/#daftar
+    let paketDiminati = null; // paket yang ditekan di halaman depan; daftar paket dibuka lagi setelah login
+
+    function tampilkanDepan(on) {
+      document.getElementById('landingSection').classList.toggle('hidden', !on);
+      document.getElementById('mainArea').classList.toggle('hidden', on);
+      const nav = document.getElementById('guestNav');
+      nav.classList.toggle('hidden', !on);
+      nav.classList.toggle('flex', on);
+    }
+
+    function showLanding() {
+      renderLanding();
+      document.getElementById('userBadge').classList.add('hidden');
+      tampilkanDepan(true);
+    }
+
+    function ruteTamu() {
+      const h = location.hash;
+      if (h === '#masuk' || h === '#daftar') {
+        switchAuthTab(h === '#daftar' ? 'register' : 'login');
+        showAuthForm();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+      showLanding();
+      const tujuan = ['#tentang', '#paket', '#tanya'].includes(h) ? document.querySelector(h) : null;
+      if (tujuan) tujuan.scrollIntoView(); else window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function bukaAuth(tab, paketId = null) {
+      paketDiminati = paketId;
+      history.pushState(null, '', tab === 'register' ? '#daftar' : '#masuk');
+      ruteTamu();
+    }
+
+    function kembaliKeDepan() {
+      history.pushState(null, '', location.pathname + location.search);
+      ruteTamu();
+    }
+
+    // Tombol Kembali di HP: dari login kembali ke halaman depan, bukan keluar dari web
+    window.addEventListener('popstate', () => { if (!currentUser) ruteTamu(); });
+
+    function renderLanding() {
+      const wa = normalisasiWa(APP.WA_ADMIN);
+      const cek = x => `<li class="flex items-start gap-2 text-sm font-semibold text-slateBlue"><i class="fa-solid fa-check text-brand mt-1"></i><span>${escapeHtml(x)}</span></li>`;
+
+      // Contoh nilai (10 soal per subtes, total 41 dari 70)
+      const contoh = [['Penalaran Umum', 7], ['Pengetahuan & Pemahaman Umum', 6], ['Bacaan & Menulis', 8], ['Pengetahuan Kuantitatif', 4], ['Literasi Ilmu Pengetahuan', 7], ['Literasi Bahasa Inggris', 6], ['Penalaran Matematika', 3]];
+      document.getElementById('landingContoh').innerHTML = contoh.map(([nama, n]) => `
+        <div>
+          <div class="flex justify-between gap-3 text-sm font-bold"><span>${escapeHtml(nama)}</span><span>${n * 10}</span></div>
+          <div class="mt-1 h-2 rounded-full bg-slateLight overflow-hidden"><div class="h-full rounded-full ${n < 5 ? 'bg-accent' : 'bg-brand'}" style="width:${n * 10}%"></div></div>
+        </div>`).join('');
+
+      document.getElementById('landingJumlahTo').innerText = APP.JUMLAH_TRYOUT;
+      document.getElementById('landingSubtes').innerHTML = ['Penalaran Umum', 'Pengetahuan dan Pemahaman Umum', 'Pemahaman Bacaan dan Menulis', 'Pengetahuan Kuantitatif', 'Literasi Ilmu Pengetahuan', 'Literasi Bahasa Inggris', 'Penalaran Matematika']
+        .map(x => `<li class="px-3.5 py-2 rounded-xl bg-slateLight text-sm font-bold text-navyDark">${x}</li>`).join('');
+
+      const promo = document.getElementById('landingPromo');
+      promo.classList.toggle('hidden', !promoAktif());
+      promo.innerText = promoAktif() ? teksPromo() : '';
+
+      const gratis = { id: null, nama: 'Gratis', harga: 'Rp0', isi: ['Mini Tryout 70 soal', 'Nilai tiap subtes', 'Pembahasan tiap soal'], tombol: 'Daftar gratis' };
+      document.getElementById('landingPaket').innerHTML = [gratis, ...APP.PAKET].map(p => {
+        const harga = p.id ? hargaPaket(p) : p.harga;
+        return `
+          <article class="rounded-3xl p-5 flex flex-col ${p.unggulan ? 'border-2 border-brand bg-brandLight' : 'border border-slateSubtle bg-white'}">
+            <div class="flex items-center justify-between gap-2 min-h-[28px]">
+              <h3 class="text-lg font-extrabold">${escapeHtml(p.nama)}</h3>
+              ${p.unggulan ? '<span class="text-xs font-extrabold bg-brand text-white px-2.5 py-1 rounded-lg">Disarankan</span>' : ''}
+            </div>
+            <p class="mt-3 sm:min-h-[20px] text-sm font-semibold text-slateText">${harga !== p.harga ? `<s>${escapeHtml(p.harga)}</s>` : ''}</p>
+            <p class="font-poppins font-extrabold text-3xl text-navyDark">${escapeHtml(harga)}</p>
+            <ul class="mt-4 mb-6 space-y-2">${p.isi.map(cek).join('')}</ul>
+            <button type="button" onclick="bukaAuth('register'${p.id ? `, '${p.id}'` : ''})" class="mt-auto w-full h-12 rounded-xl font-extrabold text-sm cursor-pointer ${p.unggulan ? 'bg-brand hover:bg-brandDark text-white' : 'bg-navyDark hover:bg-slateBlue text-white'}">${escapeHtml(p.tombol || 'Pilih ' + p.nama)}</button>
+          </article>`;
+      }).join('');
+
+      const tanya = [
+        ['Apakah harus bayar untuk mendaftar?', 'Tidak. Akun gratis langsung bisa mengerjakan Mini Tryout beserta pembahasannya. Bayar hanya kalau kamu ingin membuka paket.'],
+        ['Bagaimana cara membeli paket?', 'Daftar akun dulu, pilih paketnya, lalu pesan lewat WhatsApp. Admin mengirim cara pembayarannya, dan akses dibuka setelah pembayaranmu dicek.'],
+        ['Apa beda Intensif dan Kelas Bimbingan?', 'Latihan, materi, dan tryoutnya sama. Di paket Intensif kamu memilih 2 kelas live dan bisa menonton rekaman semua kelas. Di Kelas Bimbingan kamu ikut semua 7 kelas live.'],
+        ['Kapan kelas live dimulai?', 'Jadwalnya diumumkan di menu Live setelah kamu masuk. Kelas berlangsung seminggu sekali. Tanyakan ke admin kalau ingin memastikan tanggalnya sebelum membeli.'],
+        ['Bisa dibuka lewat HP?', 'Bisa. Buka lewat browser di HP atau laptop, tanpa memasang aplikasi.']
+      ];
+      document.getElementById('landingTanya').innerHTML = tanya.map(([q, a]) => `
+        <details>
+          <summary class="py-4 flex items-center justify-between gap-4 cursor-pointer text-base font-extrabold"><span>${q}</span><i class="fa-solid fa-chevron-down chev text-sm text-slateText"></i></summary>
+          <p class="pb-5 text-base font-medium text-slateBlue leading-relaxed">${a}</p>
+        </details>`).join('');
+
+      const linkWa = document.getElementById('landingWa');
+      linkWa.classList.toggle('hidden', !wa);
+      linkWa.classList.toggle('flex', !!wa);
+      if (wa) linkWa.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo Admin ${APP.NAMA_1} ${APP.NAMA_2}, saya mau tanya tentang paket belajarnya.`)}`;
+    }
+
     function showAuthForm() {
+      tampilkanDepan(false);
       document.getElementById('authSection').classList.remove('hidden');
       document.getElementById('profileSection').classList.add('hidden');
       document.getElementById('dashboardSection').classList.add('hidden');
@@ -1268,7 +1488,7 @@
         showDashboard();
         switchMenu('beranda');
       } else {
-        showAuthForm();
+        kembaliKeDepan();
       }
     }
 
@@ -1524,6 +1744,7 @@
     }
 
     function showProfileForm() {
+      tampilkanDepan(false);
       document.getElementById('authSection').classList.add('hidden');
       document.getElementById('profileSection').classList.remove('hidden');
       document.getElementById('dashboardSection').classList.add('hidden');
@@ -1531,6 +1752,8 @@
     }
 
     function showDashboard() {
+      tampilkanDepan(false);
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       document.getElementById('authSection').classList.add('hidden');
       document.getElementById('profileSection').classList.add('hidden');
       document.getElementById('dashboardSection').classList.remove('hidden');
@@ -1566,6 +1789,11 @@
       syncHistoryFromSheets();
       loadJadwal();
       checkActiveSessionOnLoad();
+
+      // Tadi menekan salah satu paket di halaman depan: langsung tampilkan daftar paketnya
+      const minat = APP.PAKET.find(p => p.id === paketDiminati);
+      paketDiminati = null;
+      if (minat && !isStaf() && minat.tingkat > tingkatAkses()) openPaketModal();
     }
 
     // ==================== PAKET BERBAYAR ====================
