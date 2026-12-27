@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- KaTeX: penampil rumus (pecahan, akar, pangkat). Kalau gagal dimuat, rumus tampil sebagai teks biasa. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.4/katex.min.css" integrity="sha512-x3jlKGtBmQiN3+qUpjL9SJWADU6BLdvNvhyk1DJcq/65L1MWVvnWZZfw576Rio3rlUh4ZMg64OCNALdPO/XH/Q==" crossorigin="anonymous">
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.4/katex.min.js" integrity="sha512-/KddSD3H0N/FpGf2GvzpKlV8Y6CNWejruiMuWbJZ/prtpOXCz4L+yfHb5Mp5g6tfyaDvKNmKYhkJdFIvlBm2lg==" crossorigin="anonymous" onload="if (window.rumusSiap) rumusSiap()"></script>
   <script>
     // ==================== PENGATURAN (cukup ubah bagian ini untuk tiap bimbel) ====================
     const APP = {
@@ -86,6 +89,10 @@
     @media (min-width: 640px) { .opt-text { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; } }
     /* Isian 16px di HP: iPhone tidak memperbesar layar sendiri saat isian ditekan */
     @media (max-width: 639px) { input, select, textarea { font-size: 16px !important; } }
+    /* Rumus KaTeX mengikuti ukuran, tebal, dan bentuk angka teks di sekitarnya */
+    .katex { font-size: 1.08em; font-weight: inherit; }
+    .katex .katex-html { font-family: 'Figtree', KaTeX_Main, sans-serif; }
+    .katex .katex-html > * { margin: 3px 0; } /* jarak saat rumus panjang turun ke baris berikutnya */
     #quizSwipeArea { touch-action: pan-y; }
     .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     html { scroll-behavior: smooth; }
@@ -1197,8 +1204,182 @@
         .split(/\n+/)
         .map(p => p.trim())
         .filter(p => p.length > 0);
-      return paragraphs.map(p => `<p class="justify-text">${escapeHtml(p)}</p>`).join('');
+      return paragraphs.map(p => `<p class="justify-text">${teksRumus(p)}</p>`).join('');
     }
+
+    // ==================== RUMUS (KaTeX) ====================
+    // Pecahan (3/4, (a + b)/2), akar (√5), dan pangkat huruf (2ˣ) di soal, opsi, dan pembahasan diubah otomatis.
+    // Untuk rumus lain, tulis LaTeX di sheet di antara \( dan \), misalnya \(\frac{a}{b}\).
+    // Bagian yang tidak dikenali atau ambigu (km/jam, W/m², 1/2x) dibiarkan sebagai teks biasa.
+    const PANGKAT = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '-', 'ˣ': 'x', 'ⁿ': 'n' };
+    const OPERATOR = { '+': '+', '−': '-', '=': '=', '≠': '\\ne ', '≤': '\\le ', '≥': '\\ge ', '<': '<', '>': '>', '·': '\\cdot ', '×': '\\times ', '∘': '\\circ ', '±': '\\pm ' };
+    const POLA_TOKEN = [
+      ['fungsi', /(?:log|sin|cos|tan)(?![\p{L}])/uy],
+      ['angka', /\d+(?:[.,]\d+)*/uy],
+      ['huruf', /(?:ab|pq|xy|αβ|[a-zA-Zα-ω])(?![\p{Ll}\p{Lu}])/uy],
+      ['pangkat', /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ˣⁿ]+/uy],
+      ['operator', /[+−=≠≤≥<>·×∘±]/uy],
+      ['tanda', /[()\/√%]/uy]
+    ];
+
+    function tokenRumus(teks, pos) {
+      for (const [jenis, pola] of POLA_TOKEN) {
+        pola.lastIndex = pos;
+        const m = pola.exec(teks);
+        if (m) return { jenis, isi: m[0], awal: pos, akhir: pos + m[0].length };
+      }
+      return null;
+    }
+
+    // Kumpulkan token yang membentuk satu rumus utuh mulai dari posisi `mulai`
+    function ambilRumus(teks, mulai) {
+      const token = [];
+      let pos = mulai, buka = 0, utuh = 0;
+      while (pos < teks.length) {
+        let p = pos;
+        while (teks[p] === ' ') p++;
+        const t = tokenRumus(teks, p);
+        if (!t) break;
+        t.spasi = p > pos;
+        const lalu = token[token.length - 1];
+        const lepas = !lalu || lalu.jenis === 'operator' || lalu.jenis === 'fungsi' || lalu.isi === '(' || lalu.isi === '√' || lalu.isi === '/';
+        // "5 x 4": huruf x yang diapit spasi di antara dua nilai berarti kali
+        if (t.isi === 'x' && t.spasi && !lepas && teks[t.akhir] === ' ' && /[\d(√]/.test(teks[t.akhir + 1] || '')) {
+          t.jenis = 'operator'; t.isi = '×';
+        }
+        // Dua nilai yang hanya dipisah spasi ("400 W", "(1) (a + b)") bukan satu rumus
+        if (t.spasi && !lepas && t.jenis !== 'operator' && t.isi !== ')') break;
+        if (t.isi === ')' && buka === 0) break;
+        if (t.isi === '(') buka++;
+        if (t.isi === ')') buka--;
+        token.push(t);
+        pos = t.akhir;
+        if (buka === 0 && t.jenis !== 'operator' && t.jenis !== 'fungsi' && t.isi !== '√' && t.isi !== '/') utuh = token.length;
+      }
+      return token.slice(0, utuh);
+    }
+
+    // Ubah token menjadi LaTeX. Melempar kesalahan kalau susunannya ambigu supaya tampil sebagai teks biasa.
+    function latexRumus(token) {
+      let i = 0;
+      const gagal = () => { throw new Error('rumus ambigu'); };
+      const pangkat = s => [...s].map(c => PANGKAT[c]).join('');
+
+      // Satu nilai: angka, huruf, (kelompok), atau akar, beserta pangkatnya
+      function nilai() {
+        const t = token[i++];
+        let tex, isi = null;
+        if (!t) gagal();
+        if (t.jenis === 'angka') tex = t.isi.replace(/[.,]/g, '{$&}');
+        else if (t.jenis === 'huruf') tex = t.isi;
+        else if (t.isi === '(') {
+          isi = deret();
+          if (!token[i] || token[i].isi !== ')') gagal();
+          i++;
+          tex = `\\left(${isi}\\right)`;
+        } else if (t.isi === '√') {
+          const a = nilai();
+          if (a.pangkat && a.isi === null) gagal();
+          tex = `\\sqrt{${a.isi !== null && !a.pangkat ? a.isi : a.tex}}`;
+        } else gagal();
+        let adaPangkat = false;
+        if (token[i] && token[i].jenis === 'pangkat' && !token[i].spasi && t.isi !== '√') {
+          tex += `^{${pangkat(token[i++].isi)}}`;
+          adaPangkat = true;
+        }
+        if (token[i] && token[i].isi === '%') { tex += '\\%'; i++; adaPangkat = true; }
+        return { tex, isi, pangkat: adaPangkat, jenis: t.jenis };
+      }
+
+      function deret() {
+        let hasil = '';
+        while (i < token.length && token[i].isi !== ')') {
+          const t = token[i];
+          if (t.jenis === 'operator') { hasil += OPERATOR[t.isi]; i++; continue; }
+          if (t.jenis === 'fungsi') { hasil += `\\${t.isi} `; i++; continue; }
+          if (t.jenis === 'pangkat') { // basis logaritma: ³log
+            if (!token[i + 1] || token[i + 1].isi !== 'log') gagal();
+            hasil += `{}^{${pangkat(t.isi)}}`; i++; continue;
+          }
+          // Nilai yang menempel tanpa spasi adalah satu suku: 4√3, 2x, (y − 3)(y − 9)
+          const suku = [nilai()];
+          while (token[i] && !token[i].spasi && token[i].jenis !== 'operator' && token[i].jenis !== 'fungsi' && token[i].isi !== ')' && token[i].isi !== '/') suku.push(nilai());
+          const polos = s => s.length === 1 && s[0].isi !== null && !s[0].pangkat ? s[0].isi : s.map(x => x.tex).join('');
+          if (token[i] && token[i].isi === '/') {
+            if (token[i].spasi) gagal();
+            i++;
+            if (!token[i] || token[i].spasi) gagal();
+            const bawah = nilai();
+            const n = token[i];
+            // 1/2x dan a/b/c punya lebih dari satu arti
+            if (n && !n.spasi && n.jenis !== 'operator' && n.isi !== ')') gagal();
+            hasil += `\\dfrac{${polos(suku)}}{${polos([bawah])}}`;
+          } else hasil += suku.map(x => x.tex).join('');
+        }
+        return hasil;
+      }
+
+      const tex = deret();
+      if (i < token.length) gagal();
+      return tex;
+    }
+
+    // Teks biasa -> HTML aman, dengan rumus ditampilkan KaTeX
+    function teksRumus(str) {
+      const teks = String(str);
+      if (!rumusAktif) return escapeHtml(teks);
+      const tampil = (tex, asli) => {
+        try { return katex.renderToString(tex, { throwOnError: true, strict: false }); }
+        catch (e) { return escapeHtml(asli); }
+      };
+      return teks.split(/(\\\(.+?\\\))/).map((bagian, ke) => {
+        if (ke % 2) return tampil(bagian.slice(2, -2), bagian);
+        const nomor = ke === 0 ? (bagian.match(/^\(\d+\)\s+/) || [''])[0] : ''; // nomor pernyataan "(2) ..." bukan rumus
+        let html = '', biasa = nomor, pos = nomor.length;
+        while (pos < bagian.length) {
+          const sebelum = bagian[pos - 1] || '';
+          const t = /[\p{L}\d\/.,]/u.test(sebelum) ? null : tokenRumus(bagian, pos);
+          const satuan = t && t.jenis === 'huruf' && /\d\s$/.test(bagian.slice(0, pos)); // "400 W/m²"
+          if (t && !satuan && t.isi !== ')' && t.isi !== '/' && t.isi !== '%' && (t.jenis !== 'operator' || t.isi === '−')) {
+            const token = ambilRumus(bagian, pos);
+            const perlu = token.some(x => x.isi === '/' || x.isi === '√' || /[ˣⁿ]/.test(x.isi));
+            const tahun = token.length === 3 && /^(19|20)\d\d$/.test(token[0].isi) && /^(19|20)?\d\d$/.test(token[2].isi); // 2025/2026
+            if (token.length) {
+              const akhir = token[token.length - 1].akhir, asli = bagian.slice(pos, akhir);
+              let rumus = '';
+              if (perlu && !tahun && asli !== '24/7' && !/[\p{L}\/]/u.test(bagian[akhir] || '')) {
+                try { rumus = tampil(latexRumus(token), asli); } catch (e) { rumus = ''; }
+              }
+              if (rumus) { html += escapeHtml(biasa) + rumus; biasa = ''; }
+              else biasa += asli;
+              pos = akhir;
+              continue;
+            }
+          }
+          biasa += bagian[pos++];
+        }
+        return html + escapeHtml(biasa);
+      }).join('');
+    }
+
+    // KaTeX baru dipakai setelah semua fontnya siap. Tanpa ini, huruf dan kurung sempat tidak terlihat di internet lambat.
+    // Sampai saat itu (atau kalau fontnya gagal dimuat), rumus tampil sebagai teks biasa.
+    let rumusAktif = false;
+    const FONT_RUMUS = ['italic 400 16px KaTeX_Math', 'italic 700 16px KaTeX_Math', '400 16px KaTeX_Main', '700 16px KaTeX_Main', '16px KaTeX_Size1', '16px KaTeX_Size2', '16px KaTeX_Size3', '16px KaTeX_Size4'];
+    async function rumusSiap() {
+      if (rumusAktif || !window.katex) return;
+      if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+      try {
+        const font = await Promise.all(FONT_RUMUS.map(f => document.fonts.load(f, 'x(√')));
+        if (rumusAktif || font.some(f => f.length === 0)) return;
+      } catch (e) { return; }
+      rumusAktif = true;
+      // Gambar ulang soal yang sudah telanjur tampil
+      const terbuka = id => !document.getElementById(id).classList.contains('hidden');
+      if (currentSoalList.length && terbuka('quizSection')) renderQuestion();
+      if (reviewSoalList.length && terbuka('resultSection')) renderReviewQuestion();
+    }
+    document.addEventListener('DOMContentLoaded', rumusSiap); // kalau katex.min.js selesai lebih dulu daripada skrip ini
 
     function escapeHtml(str) {
       return String(str)
@@ -2639,7 +2820,7 @@
           btn.onclick = () => selectOption(optKey);
           btn.innerHTML = `
             <span class="w-9 h-9 rounded-xl ${isSelected ? 'bg-brand text-white' : 'bg-slateLight text-navyDark'} flex items-center justify-center font-bold text-sm shrink-0">${optKey}</span>
-            <span class="opt-text flex-1 leading-snug">${escapeHtml(q.options[optKey])}</span>
+            <span class="opt-text flex-1 leading-snug">${teksRumus(q.options[optKey])}</span>
             ${isSelected ? '<i class="fa-solid fa-circle-check text-brand text-lg shrink-0"></i>' : ''}
           `;
           optsBox.appendChild(btn);
@@ -3592,7 +3773,7 @@
           div.className = `w-full text-left px-4 py-3 rounded-2xl border-2 text-[15px] font-semibold flex flex-wrap items-center gap-x-3.5 gap-y-1.5 ${optionStyle}`;
           div.innerHTML = `
             <span class="w-9 h-9 rounded-xl ${isKeyChoice ? 'bg-ok text-white' : (isUserChoice ? 'bg-red-600 text-white' : 'bg-slateLight text-navyDark')} flex items-center justify-center font-bold text-sm shrink-0">${optKey}</span>
-            <span class="opt-text flex-1 min-w-[8rem] leading-snug">${escapeHtml(q.options[optKey])}</span>
+            <span class="opt-text flex-1 min-w-[8rem] leading-snug">${teksRumus(q.options[optKey])}</span>
             ${badgeText}
           `;
           optsBox.appendChild(div);
