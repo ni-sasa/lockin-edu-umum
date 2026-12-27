@@ -9,7 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>
     // ==================== PENGATURAN (cukup ubah bagian ini untuk tiap bimbel) ====================
@@ -62,8 +62,8 @@
           // Tulisan kecil: 13px (bawaan Tailwind 12px) supaya nyaman dibaca di HP
           fontSize: { xs: ['0.8125rem', { lineHeight: '1.15rem' }] },
           fontFamily: {
-            poppins: ['Poppins', 'sans-serif'],
-            nunito: ['Nunito', 'sans-serif'],
+            judul: ['Bricolage Grotesque', 'sans-serif'],
+            isi: ['Figtree', 'sans-serif'],
           },
           boxShadow: {
             'card': '0 2px 12px 0 rgba(15, 23, 42, 0.04)',
@@ -73,8 +73,8 @@
     }
   </script>
   <style>
-    body { font-family: 'Nunito', sans-serif; background-color: #F8FAFC; color: #0F172A; }
-    h1, h2, h3, h4, h5, h6, .font-poppins { font-family: 'Poppins', sans-serif; }
+    body { font-family: 'Figtree', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    h1, h2, h3, h4, h5, h6, .font-judul { font-family: 'Bricolage Grotesque', sans-serif; }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 10px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 10px; }
@@ -112,7 +112,7 @@
           <img src="logo-lockin.png" alt="LockIn Edu" class="w-full h-full object-contain">
         </div>
         <div class="leading-tight min-w-0">
-          <p class="font-poppins font-extrabold text-[17px] text-navyDark tracking-tight whitespace-nowrap"><span data-app="nama">LockIn <span class="text-brand">Edu</span></span></p>
+          <p class="font-judul font-extrabold text-[17px] text-navyDark tracking-tight whitespace-nowrap"><span data-app="nama">LockIn <span class="text-brand">Edu</span></span></p>
           <p class="hidden min-[400px]:block text-[11px] text-slateText font-bold truncate"><span data-app="tagline">Focus. Master. Conquer.</span><span data-app="mitra"></span></p>
         </div>
       </div>
@@ -163,7 +163,7 @@
               <p class="text-sm font-semibold text-slateText">41 dari 70 soal benar</p>
               <p class="text-sm font-semibold text-slateText">Perkiraan skor, skala 200–800</p>
             </div>
-            <p id="landingSkor" class="font-poppins font-extrabold text-5xl text-brand leading-none"></p>
+            <p id="landingSkor" class="font-judul font-extrabold text-5xl text-brand leading-none"></p>
           </div>
           <div id="landingContoh" class="mt-5 space-y-3"></div>
           <p class="mt-5 text-sm font-bold bg-accentLight text-amber-900 rounded-xl px-4 py-3">Latih dulu: Penalaran Matematika dan Pengetahuan Kuantitatif</p>
@@ -177,19 +177,19 @@
         <p class="mt-3 text-base text-slateBlue font-medium leading-relaxed max-w-2xl">Bimbel online untuk siswa kelas 12 dan gap year yang bersiap menghadapi UTBK-SNBT. Kamu bisa berlatih sendiri sesuai waktumu, atau belajar bersama tutor lewat kelas live.</p>
         <dl class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7">
           <div class="border-t-2 border-brand pt-4">
-            <dt class="font-poppins font-extrabold text-lg">Latihan per subtes</dt>
+            <dt class="font-judul font-extrabold text-lg">Latihan per subtes</dt>
             <dd class="mt-1.5 text-sm text-slateText font-semibold leading-relaxed">14 paket berisi 320 soal. Setiap soal ada pembahasannya, jadi kamu tahu letak salahnya.</dd>
           </div>
           <div class="border-t-2 border-brand pt-4">
-            <dt class="font-poppins font-extrabold text-lg">Tryout Penuh</dt>
+            <dt class="font-judul font-extrabold text-lg">Tryout Penuh</dt>
             <dd class="mt-1.5 text-sm text-slateText font-semibold leading-relaxed"><span id="landingJumlahTo">5</span> tryout, masing-masing 160 soal dalam 195 menit seperti UTBK.</dd>
           </div>
           <div class="border-t-2 border-brand pt-4">
-            <dt class="font-poppins font-extrabold text-lg">Materi ringkas</dt>
+            <dt class="font-judul font-extrabold text-lg">Materi ringkas</dt>
             <dd class="mt-1.5 text-sm text-slateText font-semibold leading-relaxed">21 materi PPT yang bisa dibuka langsung di web, dikelompokkan per subtes.</dd>
           </div>
           <div class="border-t-2 border-brand pt-4">
-            <dt class="font-poppins font-extrabold text-lg">Kelas live</dt>
+            <dt class="font-judul font-extrabold text-lg">Kelas live</dt>
             <dd class="mt-1.5 text-sm text-slateText font-semibold leading-relaxed">7 kelas bersama tutor, satu untuk tiap subtes. Rekamannya bisa ditonton lagi.</dd>
           </div>
         </dl>
@@ -204,15 +204,15 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold">Cara mulainya</h2>
         <ol class="mt-7 grid md:grid-cols-3 gap-6 md:gap-8">
           <li class="flex md:block gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-poppins font-extrabold flex items-center justify-center">1</span>
+            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-judul font-extrabold flex items-center justify-center">1</span>
             <div class="md:mt-3"><p class="font-extrabold text-base">Daftar akun gratis</p><p class="mt-1 text-sm text-slateBlue font-medium leading-relaxed">Isi data diri dan kampus tujuanmu. Belum perlu bayar.</p></div>
           </li>
           <li class="flex md:block gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-poppins font-extrabold flex items-center justify-center">2</span>
+            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-judul font-extrabold flex items-center justify-center">2</span>
             <div class="md:mt-3"><p class="font-extrabold text-base">Kerjakan Mini Tryout</p><p class="mt-1 text-sm text-slateBlue font-medium leading-relaxed">Lihat nilaimu di tiap subtes dan baca pembahasannya.</p></div>
           </li>
           <li class="flex md:block gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-poppins font-extrabold flex items-center justify-center">3</span>
+            <span class="w-10 h-10 shrink-0 rounded-full bg-brand text-white font-judul font-extrabold flex items-center justify-center">3</span>
             <div class="md:mt-3"><p class="font-extrabold text-base">Pilih paket kalau cocok</p><p class="mt-1 text-sm text-slateBlue font-medium leading-relaxed">Pesan lewat WhatsApp. Akses dibuka setelah pembayaranmu dicek admin.</p></div>
           </li>
         </ol>
@@ -261,7 +261,7 @@
 
       <div class="mb-6 pt-1">
         <span class="px-3 py-1 rounded-full bg-okLight text-emerald-800 font-extrabold text-xs uppercase tracking-wider inline-block whitespace-nowrap">Langkah 2 dari 2</span>
-        <h2 class="text-2xl font-black text-navyDark font-poppins mt-2">Lengkapi Profil Target Kampus</h2>
+        <h2 class="text-2xl font-black text-navyDark font-judul mt-2">Lengkapi Profil Target Kampus</h2>
         <p class="text-xs text-slateText mt-1">Data ini digunakan untuk memetakan progres nilai UTBK kamu.</p>
       </div>
       
@@ -366,7 +366,7 @@
             <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10"></div>
             <div class="relative z-10">
               <p class="text-white/80 text-xs font-bold">Selamat datang kembali</p>
-              <h2 class="text-2xl sm:text-3xl font-black font-poppins text-white mt-0.5">Halo, <span id="dashNama" class="text-fresh">Siswa</span>! 👋</h2>
+              <h2 class="text-2xl sm:text-3xl font-black font-judul text-white mt-0.5">Halo, <span id="dashNama" class="text-fresh">Siswa</span>! 👋</h2>
               <p class="text-white/90 text-sm font-medium mt-1">Siap lanjut belajar hari ini?</p>
 
               <div class="mt-3.5 space-y-1.5 text-xs font-bold">
@@ -391,7 +391,7 @@
           <!-- Progres belajar (dihitung dari riwayat tes) -->
           <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slateSubtle shadow-card">
             <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-sm text-navyDark font-poppins flex items-center gap-2"><i class="fa-solid fa-chart-simple text-brand"></i> Progres latihanmu</h3>
+              <h3 class="font-bold text-sm text-navyDark font-judul flex items-center gap-2"><i class="fa-solid fa-chart-simple text-brand"></i> Progres latihanmu</h3>
               <button type="button" onclick="switchMenu('progres')" class="text-xs font-bold text-brand hover:underline cursor-pointer">Lihat riwayat</button>
             </div>
             <div class="h-2.5 w-full bg-slateLight rounded-full overflow-hidden">
@@ -401,15 +401,15 @@
             <div class="grid grid-cols-3 gap-2.5 mt-3.5">
               <div class="bg-creamWhite rounded-2xl border border-slateSubtle p-3 text-center">
                 <p class="text-xs font-bold text-slateText">Paket selesai</p>
-                <p id="statPaket" class="font-poppins font-black text-lg text-brand mt-0.5">0/14</p>
+                <p id="statPaket" class="font-judul font-black text-lg text-brand mt-0.5">0/14</p>
               </div>
               <div class="bg-creamWhite rounded-2xl border border-slateSubtle p-3 text-center">
                 <p class="text-xs font-bold text-slateText">Rata-rata skor</p>
-                <p id="statRata" class="font-poppins font-black text-lg text-emerald-700 mt-0.5">-</p>
+                <p id="statRata" class="font-judul font-black text-lg text-emerald-700 mt-0.5">-</p>
               </div>
               <div class="bg-creamWhite rounded-2xl border border-slateSubtle p-3 text-center">
                 <p class="text-xs font-bold text-slateText">Skor terbaik</p>
-                <p id="statBest" class="font-poppins font-black text-lg text-amber-600 mt-0.5">-</p>
+                <p id="statBest" class="font-judul font-black text-lg text-amber-600 mt-0.5">-</p>
               </div>
             </div>
           </div>
@@ -441,7 +441,7 @@
           <!-- Alur 8 minggu (dilipat supaya beranda tidak panjang) -->
           <details class="bg-white rounded-3xl border border-slateSubtle shadow-card">
             <summary class="cursor-pointer p-4 sm:p-5 flex items-center justify-between gap-3">
-              <span class="font-bold text-sm text-navyDark font-poppins flex items-center gap-2"><i class="fa-solid fa-route text-brand"></i> Alur belajar 8 minggu UTBK-SNBT 2027</span>
+              <span class="font-bold text-sm text-navyDark font-judul flex items-center gap-2"><i class="fa-solid fa-route text-brand"></i> Alur belajar 8 minggu UTBK-SNBT 2027</span>
               <i class="fa-solid fa-chevron-down text-slateText text-xs chev"></i>
             </summary>
             <div class="px-4 sm:px-5 pb-4 sm:pb-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slateBlue font-medium">
@@ -462,7 +462,7 @@
           <div id="latsoMainView" class="space-y-4">
             <div class="flex items-center justify-between gap-3">
               <div>
-                <h3 class="text-lg sm:text-xl font-black font-poppins text-navyDark">Latihan Soal Bertimer</h3>
+                <h3 class="text-lg sm:text-xl font-black font-judul text-navyDark">Latihan Soal Bertimer</h3>
                 <p class="text-xs text-slateText mt-0.5">Pilih subtes, lalu kerjakan paket latihannya.</p>
               </div>
               <span class="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-okLight text-emerald-800 font-bold text-xs">7 Subtes Ready</span>
@@ -477,7 +477,7 @@
                   <i class="fa-solid fa-arrow-left"></i> Kembali
                 </button>
                 <div>
-                  <h3 id="latsoSelectedSubtesTitle" class="text-lg font-black font-poppins text-navyDark">Nama Subtes</h3>
+                  <h3 id="latsoSelectedSubtesTitle" class="text-lg font-black font-judul text-navyDark">Nama Subtes</h3>
                   <p class="text-xs text-slateText">Paket Latihan Mandiri Bertimer (Practice First)</p>
                 </div>
               </div>
@@ -488,7 +488,7 @@
 
         <!-- TAB ASESMEN & TRYOUT -->
         <div id="tab-tes" class="tab-content hidden space-y-4">
-          <h3 class="text-xl font-black font-poppins text-navyDark">Tryout UTBK 2027</h3>
+          <h3 class="text-xl font-black font-judul text-navyDark">Tryout UTBK 2027</h3>
           <div class="bg-white p-6 rounded-3xl border border-slateSubtle shadow-card space-y-4 border-l-4 border-l-brand">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
@@ -515,7 +515,7 @@
         <div id="tab-live" class="tab-content hidden space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-xl font-black font-poppins text-navyDark">Live Belajar Bersama Tutor</h3>
+              <h3 class="text-xl font-black font-judul text-navyDark">Live Belajar Bersama Tutor</h3>
               <p class="text-xs text-slateText mt-0.5">Sesi online (Zoom) dan tatap muka: kupas tuntas soal susah, trik cepat, dan review materi.</p>
             </div>
             <span class="hidden sm:flex shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-okLight text-emerald-800 font-bold text-xs items-center gap-1.5">
@@ -529,7 +529,7 @@
         <div id="tab-materi" class="tab-content hidden space-y-4">
           <div id="pptMainView" class="space-y-4">
             <div>
-              <h3 class="text-xl font-black font-poppins text-navyDark">Modul PPT & Ringkasan Materi</h3>
+              <h3 class="text-xl font-black font-judul text-navyDark">Modul PPT & Ringkasan Materi</h3>
               <p class="text-xs text-slateText mt-0.5">Pilih subtes untuk melihat daftar Bab & Slide Presentasi Ringkas.</p>
             </div>
             <div class="space-y-3" id="pptSubtesListContainer"></div>
@@ -542,7 +542,7 @@
                   <i class="fa-solid fa-arrow-left"></i> Kembali
                 </button>
                 <div>
-                  <h3 id="pptSelectedSubtesTitle" class="text-lg font-black font-poppins text-navyDark">Nama Subtes</h3>
+                  <h3 id="pptSelectedSubtesTitle" class="text-lg font-black font-judul text-navyDark">Nama Subtes</h3>
                   <p class="text-xs text-slateText">Modul Presentasi & Ringkasan Per Bab</p>
                 </div>
               </div>
@@ -557,7 +557,7 @@
                   <i class="fa-solid fa-arrow-left"></i> Daftar Bab
                 </button>
                 <div>
-                  <h3 id="pptReaderTitle" class="text-base sm:text-lg font-black font-poppins text-navyDark">Judul Bab</h3>
+                  <h3 id="pptReaderTitle" class="text-base sm:text-lg font-black font-judul text-navyDark">Judul Bab</h3>
                   <p id="pptReaderDesc" class="text-xs text-slateText">Gulir ke bawah untuk membaca seluruh slide presentasi</p>
                 </div>
               </div>
@@ -569,7 +569,7 @@
             <div class="bg-white p-3 sm:p-4 rounded-3xl border border-slateSubtle shadow-card">
               <div id="pptInlineLoader" class="py-16 flex flex-col items-center justify-center gap-3">
                 <div class="w-10 h-10 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
-                <p class="text-xs font-bold text-brand font-poppins animate-pulse">Memuat Slide Presentasi...</p>
+                <p class="text-xs font-bold text-brand animate-pulse">Memuat Slide Presentasi...</p>
               </div>
               <iframe id="pptInlineIframe" src="" onload="hidePPTInlineLoader()" class="w-full h-[80vh] min-h-[620px] rounded-2xl border border-slateSubtle" frameborder="0" allowfullscreen="true"></iframe>
             </div>
@@ -579,7 +579,7 @@
         <!-- TAB PROGRES -->
         <div id="tab-progres" class="tab-content hidden space-y-5">
           <div>
-            <h3 class="text-lg sm:text-xl font-black font-poppins text-navyDark">Perkembangan Nilai</h3>
+            <h3 class="text-lg sm:text-xl font-black font-judul text-navyDark">Perkembangan Nilai</h3>
             <p class="text-xs text-slateText mt-0.5">Semua tes yang sudah kamu selesaikan. Ketuk "Pembahasan" untuk melihat jawabanmu.</p>
           </div>
           <div class="space-y-3">
@@ -630,7 +630,7 @@
               <i class="fa-solid fa-user-gear"></i>
             </div>
             <div>
-              <h3 class="font-black text-xl text-navyDark font-poppins">Profil Saya</h3>
+              <h3 class="font-black text-xl text-navyDark font-judul">Profil Saya</h3>
               <p class="text-xs text-slateText font-medium">Peserta <span data-app="nama">LockIn Edu</span><span data-app="mitra"></span></p>
             </div>
           </div>
@@ -741,7 +741,7 @@
       <div class="bg-white max-w-md w-full p-6 sm:p-8 rounded-3xl border border-slateSubtle shadow-2xl space-y-6">
         <div class="flex justify-between items-start border-b border-slateSubtle pb-4">
           <div>
-            <span id="modalSubtes" class="font-black text-lg text-brand font-poppins">Subtes</span>
+            <span id="modalSubtes" class="font-black text-lg text-brand font-judul">Subtes</span>
             <p class="text-xs font-semibold text-slateText">Konfirmasi Pelaksanaan Tes</p>
           </div>
           <button type="button" onclick="closePreQuizModal()" class="w-8 h-8 rounded-full bg-slateLight text-slateText hover:text-navyDark font-bold flex items-center justify-center transition cursor-pointer">✕</button>
@@ -822,7 +822,7 @@
       <div id="quizSheet" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4" style="background: rgba(15, 23, 42, 0.55);" onclick="if (event.target === this) closeQuizSheet()">
         <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto shadow-2xl" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
           <div class="flex items-center justify-between gap-3">
-            <h4 id="quizSheetTitle" class="font-poppins font-extrabold text-base text-navyDark">Daftar Soal</h4>
+            <h4 id="quizSheetTitle" class="font-judul font-extrabold text-base text-navyDark">Daftar Soal</h4>
             <button type="button" onclick="closeQuizSheet()" aria-label="Tutup" class="w-10 h-10 rounded-full bg-slateLight text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer">✕</button>
           </div>
           <p id="quizSheetInfo" class="text-xs font-semibold text-slateText mt-1 mb-3"></p>
@@ -844,12 +844,12 @@
       <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slateSubtle shadow-card">
         <div class="flex items-center gap-4">
           <div class="w-20 h-20 rounded-full bg-brandLight border-4 border-brand flex flex-col items-center justify-center shrink-0">
-            <span id="resultScore" class="font-poppins font-black text-2xl text-brand leading-none">0</span>
+            <span id="resultScore" class="font-judul font-black text-2xl text-brand leading-none">0</span>
             <span id="resultSkala" class="text-xs font-bold text-slateText mt-0.5">dari 100</span>
           </div>
           <div class="min-w-0">
             <p class="text-xs font-bold text-slateText">Hasil tes</p>
-            <h2 id="reviewSubtesNama" class="text-base font-black text-navyDark font-poppins leading-snug">Subtes</h2>
+            <h2 id="reviewSubtesNama" class="text-base font-black text-navyDark font-judul leading-snug">Subtes</h2>
             <p class="text-sm text-slateText font-semibold mt-1">Benar <b id="resultCorrect" class="text-emerald-600">0</b> dari <span id="resultTotal">30</span> soal</p>
           </div>
         </div>
@@ -926,7 +926,7 @@
       <div class="flex items-center gap-3">
         <button type="button" onclick="closeAdmin()" aria-label="Kembali" class="w-11 h-11 rounded-xl bg-white border border-slateSubtle hover:border-brand text-navyDark flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="min-w-0">
-          <h2 id="adminJudul" class="font-poppins font-black text-lg text-navyDark leading-tight">Panel Admin</h2>
+          <h2 id="adminJudul" class="font-judul font-black text-lg text-navyDark leading-tight">Panel Admin</h2>
           <p id="adminSubjudul" class="text-xs font-semibold text-slateText">Hanya melihat data. Perubahan dilakukan langsung di spreadsheet.</p>
         </div>
         <button type="button" onclick="muatAdminTab(adminTabAktif, true)" aria-label="Muat ulang" title="Muat ulang" class="ml-auto w-11 h-11 rounded-xl bg-white border border-slateSubtle hover:border-brand text-brand flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-rotate"></i></button>
@@ -943,7 +943,7 @@
     <div id="adminDetailModal" class="hidden fixed inset-0 z-[80] flex items-end sm:items-center justify-center sm:p-4" style="background: rgba(15, 23, 42, 0.55);" onclick="if (event.target === this) closeAdminDetail()">
       <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
         <div class="flex items-center justify-between gap-3">
-          <h4 id="adminDetailNama" class="font-poppins font-extrabold text-base text-navyDark truncate">Siswa</h4>
+          <h4 id="adminDetailNama" class="font-judul font-extrabold text-base text-navyDark truncate">Siswa</h4>
           <button type="button" onclick="closeAdminDetail()" aria-label="Tutup" class="w-10 h-10 rounded-full bg-slateLight text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer shrink-0">✕</button>
         </div>
         <div id="adminDetailBody" class="mt-3 space-y-4"></div>
@@ -1042,7 +1042,7 @@
   <div id="reportModal" class="hidden fixed inset-0 z-[90] flex items-end sm:items-center justify-center sm:p-4" style="background: rgba(15, 23, 42, 0.55);" onclick="if (event.target === this) closeReportModal()">
     <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
       <div class="flex items-center justify-between gap-3">
-        <h4 id="reportTitle" class="font-poppins font-extrabold text-base text-navyDark">Laporkan soal ini</h4>
+        <h4 id="reportTitle" class="font-judul font-extrabold text-base text-navyDark">Laporkan soal ini</h4>
         <button type="button" onclick="closeReportModal()" aria-label="Tutup" class="w-10 h-10 rounded-full bg-slateLight text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <p id="reportSoalInfo" class="text-xs font-semibold text-slateText mt-1"></p>
@@ -1061,7 +1061,7 @@
   <div id="paketModal" class="hidden fixed inset-0 z-[90] flex items-end sm:items-center justify-center sm:p-4" style="background: rgba(15, 23, 42, 0.55);" onclick="if (event.target === this) closePaketModal()">
     <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));" role="dialog" aria-modal="true" aria-labelledby="paketTitle">
       <div class="flex items-center justify-between gap-3">
-        <h4 id="paketTitle" class="font-poppins font-extrabold text-base text-navyDark">Pilih paket belajar</h4>
+        <h4 id="paketTitle" class="font-judul font-extrabold text-base text-navyDark">Pilih paket belajar</h4>
         <button type="button" onclick="closePaketModal()" aria-label="Tutup" class="w-10 h-10 rounded-full bg-slateLight text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <p id="paketInfo" class="text-xs font-semibold text-slateText mt-1 leading-relaxed"></p>
@@ -1079,7 +1079,7 @@
       <div id="submitOverlayIcon" class="mx-auto mb-4 h-16 w-16 rounded-full bg-brandLight flex items-center justify-center text-brand text-3xl">
         <i class="fa-solid fa-spinner animate-spin"></i>
       </div>
-      <h4 id="submitOverlayTitle" class="font-black font-poppins text-navyDark text-lg">Sedang menyimpan jawabanmu...</h4>
+      <h4 id="submitOverlayTitle" class="font-black font-judul text-navyDark text-lg">Sedang menyimpan jawabanmu...</h4>
       <p id="submitOverlayText" class="text-xs text-slateText font-semibold mt-2">Mohon tunggu sebentar dan jangan tutup halaman ini.</p>
       <div id="submitOverlayBarWrap" class="mt-5 h-1.5 w-full bg-slateSubtle rounded-full overflow-hidden">
         <div class="h-full w-1/2 bg-brand rounded-full animate-pulse"></div>
@@ -1476,7 +1476,7 @@
               ${p.unggulan ? '<span class="text-xs font-extrabold bg-brand text-white px-2.5 py-1 rounded-lg">Disarankan</span>' : ''}
             </div>
             <p class="mt-3 sm:min-h-[20px] text-sm font-semibold text-slateText">${harga !== p.harga ? `<s>${escapeHtml(p.harga)}</s>` : ''}</p>
-            <p class="font-poppins font-extrabold text-3xl text-navyDark">${escapeHtml(harga)}</p>
+            <p class="font-judul font-extrabold text-3xl text-navyDark">${escapeHtml(harga)}</p>
             <ul class="mt-4 mb-6 space-y-2">${p.isi.map(cek).join('')}</ul>
             <button type="button" onclick="bukaAuth('register'${p.id ? `, '${p.id}'` : ''})" class="mt-auto w-full h-12 rounded-xl font-extrabold text-sm cursor-pointer ${p.unggulan ? 'bg-brand hover:bg-brandDark text-white' : 'bg-navyDark hover:bg-slateBlue text-white'}">${escapeHtml(p.tombol || 'Pilih ' + p.nama)}</button>
           </article>`;
@@ -1922,10 +1922,10 @@
         return `
           <div class="rounded-2xl border ${p.unggulan ? 'border-2 border-brand' : 'border-slateSubtle'} p-4">
             <div class="flex items-start justify-between gap-3">
-              <p class="font-poppins font-extrabold text-navyDark">${escapeHtml(p.nama)}</p>
+              <p class="font-judul font-extrabold text-navyDark">${escapeHtml(p.nama)}</p>
               <p class="text-right whitespace-nowrap">
                 ${hargaPaket(p) !== p.harga ? `<s class="block text-xs font-semibold text-slateText">${escapeHtml(p.harga)}</s>` : ''}
-                <span class="font-poppins font-black text-brand">${escapeHtml(hargaPaket(p))}</span>
+                <span class="font-judul font-black text-brand">${escapeHtml(hargaPaket(p))}</span>
               </p>
             </div>
             <ul class="mt-2 space-y-1.5">${p.isi.map(x => `<li class="flex items-start gap-2 text-xs font-semibold text-slateBlue"><i class="fa-solid fa-check text-brand mt-0.5"></i><span>${escapeHtml(x)}</span></li>`).join('')}</ul>
@@ -2007,7 +2007,7 @@
           btn.className = "w-full text-left bg-white p-3.5 sm:p-4 rounded-2xl border border-slateSubtle hover:border-brand shadow-card transition flex items-center gap-3.5 cursor-pointer";
           btn.onclick = () => openLatsoSubBab(st.id);
           btn.innerHTML = `
-            <span class="w-12 h-12 rounded-xl ${doneCount === st.drillPacks.length ? 'bg-okLight text-emerald-700' : 'bg-brandLight text-brand'} flex items-center justify-center font-poppins font-extrabold text-xs shrink-0">${st.id}</span>
+            <span class="w-12 h-12 rounded-xl ${doneCount === st.drillPacks.length ? 'bg-okLight text-emerald-700' : 'bg-brandLight text-brand'} flex items-center justify-center font-extrabold text-xs shrink-0">${st.id}</span>
             <span class="min-w-0 flex-1">
               <span class="block font-extrabold text-navyDark text-sm leading-snug">${escapeHtml(st.nama)}</span>
               <span class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-xs text-slateText font-semibold">
@@ -2343,7 +2343,7 @@
           </div>
           <div class="flex justify-between items-center text-navyDark">
             <span class="font-semibold">Skor Terakhir:</span>
-            <span class="font-black text-brand text-base font-poppins">${skorTampil(attemptData.skor, subtesJudul)} / ${skalaUtbk(subtesJudul) ? 800 : 100}</span>
+            <span class="font-black text-brand text-base font-judul">${skorTampil(attemptData.skor, subtesJudul)} / ${skalaUtbk(subtesJudul) ? 800 : 100}</span>
           </div>
           <div class="flex justify-between items-center text-slateText text-xs">
             <span>Mulai / Selesai:</span>
@@ -2766,7 +2766,7 @@
     function adminKartu(ikon, warna, angka, label) {
       return `<div class="bg-white rounded-2xl border border-slateSubtle shadow-card p-4">
         <div class="w-9 h-9 rounded-xl ${warna} flex items-center justify-center text-sm mb-2"><i class="fa-solid ${ikon}"></i></div>
-        <p class="font-poppins font-black text-2xl text-navyDark leading-none">${escapeHtml(angka)}</p>
+        <p class="font-judul font-black text-2xl text-navyDark leading-none">${escapeHtml(angka)}</p>
         <p class="text-xs font-bold text-slateText mt-1">${escapeHtml(label)}</p></div>`;
     }
 
@@ -3719,7 +3719,7 @@
         item.className = "p-3.5 sm:p-4 bg-white rounded-2xl border border-slateSubtle shadow-card flex items-center gap-3.5";
         item.innerHTML = `
           <div class="w-14 h-14 rounded-2xl border ${warna} flex flex-col items-center justify-center shrink-0">
-            <span class="font-poppins font-black text-lg leading-none">${skorTampil(skor, res.subtes)}</span>
+            <span class="font-judul font-black text-lg leading-none">${skorTampil(skor, res.subtes)}</span>
             <span class="text-[11px] font-bold opacity-70 mt-0.5">SKOR</span>
           </div>
           <div class="min-w-0 flex-1">
