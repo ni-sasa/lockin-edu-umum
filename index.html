@@ -246,88 +246,6 @@
 
   <main id="mainArea" class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-grow">
 
-    <!-- 1. AUTH CONTAINER -->
-    <div id="authSection" class="hidden max-w-md mx-auto my-8 bg-white p-7 sm:p-8 rounded-3xl border border-slateSubtle shadow-card relative overflow-hidden">
-      <div class="grid grid-cols-3 h-1.5 absolute top-0 inset-x-0">
-        <div class="bg-brand"></div>
-        <div class="bg-ok"></div>
-        <div class="bg-accent"></div>
-      </div>
-      
-      <div class="text-center mb-6 pt-2">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-navyDark to-brand flex items-center justify-center p-2.5">
-          <img src="logo-lockin.png" alt="" class="w-full h-full object-contain">
-        </div>
-        <h2 class="text-2xl font-black text-navyDark">Portal Belajar UTBK</h2>
-        <p class="text-xs text-slateText font-semibold mt-1"><span data-app="nama">LockIn <span class="text-brand">Edu</span></span><span data-app="mitra"></span></p>
-        <p class="text-[11px] text-slateText font-medium mt-0.5" data-app="tagline">Focus. Master. Conquer.</p>
-      </div>
-
-      <div id="authAlertBox" class="hidden mb-4 p-3.5 rounded-xl text-xs font-bold flex items-start gap-2.5"></div>
-
-      <div class="flex gap-2 mb-6 bg-slateLight p-1.5 rounded-2xl border border-slateSubtle">
-        <button type="button" id="btnTabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-xs font-bold rounded-xl bg-brand text-white transition cursor-pointer">Login</button>
-        <button type="button" id="btnTabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2.5 text-xs font-bold rounded-xl text-slateText hover:text-navyDark transition cursor-pointer">Daftar Akun</button>
-      </div>
-
-      <form id="formLogin" onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Email Terdaftar</label>
-          <input type="email" id="loginEmail" placeholder="email@gmail.com" required class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Password</label>
-          <div class="relative">
-            <input type="password" id="loginPassword" placeholder="Password kamu" required autocomplete="current-password" class="w-full bg-creamWhite border border-slateSubtle rounded-xl pl-4 pr-12 py-3.5 text-base text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
-            <button type="button" onclick="togglePw('loginPassword', this)" aria-label="Tampilkan password" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer"><i class="fa-regular fa-eye"></i></button>
-          </div>
-        </div>
-        <button type="submit" id="btnLoginSubmit" class="w-full bg-brand hover:bg-brandDark py-3.5 rounded-xl font-bold text-sm text-white transition active:scale-95 flex items-center justify-center gap-2 mt-2 cursor-pointer">
-          <span>Masuk ke Portal Belajar</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-        <p class="text-center text-[11px] text-slateText pt-1">
-          Belum punya akun? <button type="button" onclick="switchAuthTab('register')" class="text-brand font-extrabold hover:underline cursor-pointer">Daftar di sini dulu</button>
-        </p>
-      </form>
-
-      <form id="formRegister" onsubmit="handleRegister(event)" class="space-y-4 hidden">
-        <div>
-          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Nama Lengkap</label>
-          <input type="text" id="regNama" placeholder="Nama Calon Mahasiswa" required class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Email Aktif</label>
-          <input type="email" id="regEmail" placeholder="email@gmail.com" required class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">No. WhatsApp</label>
-          <input type="tel" id="regWa" inputmode="tel" placeholder="081234567890" required autocomplete="tel" class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
-          <p class="text-[11px] text-slateText font-medium mt-1">Gunakan nomor yang aktif. Contoh: 081234567890</p>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Jenis Kelamin</label>
-          <select id="regJk" required class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
-            <option value="" disabled selected>Pilih jenis kelamin</option>
-            <option value="Laki-laki">Laki-laki</option>
-            <option value="Perempuan">Perempuan</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Buat Password</label>
-          <div class="relative">
-            <input type="password" id="regPassword" placeholder="Minimal 6 karakter" minlength="6" required autocomplete="new-password" class="w-full bg-creamWhite border border-slateSubtle rounded-xl pl-4 pr-12 py-3.5 text-base text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
-            <button type="button" onclick="togglePw('regPassword', this)" aria-label="Tampilkan password" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer"><i class="fa-regular fa-eye"></i></button>
-          </div>
-        </div>
-        <button type="submit" id="btnRegSubmit" class="w-full bg-navyDark hover:bg-slateBlue py-3.5 rounded-xl font-extrabold text-sm text-white transition active:scale-95 flex items-center justify-center gap-2 mt-2 cursor-pointer">
-          <span>Lanjut Isi Target Kampus</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </form>
-      <a href="#" onclick="event.preventDefault(); kembaliKeDepan()" class="mt-4 h-11 flex items-center justify-center gap-2 text-sm font-bold text-slateText hover:text-brand"><i class="fa-solid fa-arrow-left text-xs"></i> Info bimbel dan paket</a>
-    </div>
-
     <!-- 2. FORM PENDAFTARAN PROFIL SISWA -->
     <div id="profileSection" class="max-w-xl mx-auto my-8 bg-white p-7 sm:p-8 rounded-3xl border border-slateSubtle shadow-card hidden relative overflow-hidden">
       <div class="grid grid-cols-3 h-1.5 absolute top-0 inset-x-0">
@@ -1029,6 +947,89 @@
 
   </main>
 
+  <!-- 1. POP UP LOGIN & DAFTAR (di atas halaman depan) -->
+  <div id="authModal" class="hidden fixed inset-0 z-[80] overflow-y-auto overscroll-contain" style="background: rgba(15, 23, 42, 0.6);" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="min-h-full flex items-center justify-center p-4" onclick="if (event.target === this) tutupAuth()">
+    <div id="authSection" class="w-full max-w-md bg-white p-6 sm:p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+      <button type="button" onclick="tutupAuth()" aria-label="Tutup" class="absolute right-3 top-4 w-11 h-11 rounded-full bg-slateLight text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer z-10"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="grid grid-cols-3 h-1.5 absolute top-0 inset-x-0">
+        <div class="bg-brand"></div>
+        <div class="bg-ok"></div>
+        <div class="bg-accent"></div>
+      </div>
+      
+      <div class="mb-5 pt-2 pr-12">
+        <h2 id="authTitle" class="text-2xl font-black text-navyDark">Portal Belajar UTBK</h2>
+        <p class="text-xs text-slateText font-semibold mt-1"><span data-app="nama">LockIn <span class="text-brand">Edu</span></span><span data-app="mitra"></span></p>
+        <p class="text-[11px] text-slateText font-medium mt-0.5" data-app="tagline">Focus. Master. Conquer.</p>
+      </div>
+
+      <div id="authAlertBox" class="hidden mb-4 p-3.5 rounded-xl text-xs font-bold flex items-start gap-2.5"></div>
+
+      <div class="flex gap-2 mb-6 bg-slateLight p-1.5 rounded-2xl border border-slateSubtle">
+        <button type="button" id="btnTabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-xs font-bold rounded-xl bg-brand text-white transition cursor-pointer">Login</button>
+        <button type="button" id="btnTabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2.5 text-xs font-bold rounded-xl text-slateText hover:text-navyDark transition cursor-pointer">Daftar Akun</button>
+      </div>
+
+      <form id="formLogin" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Email Terdaftar</label>
+          <input type="email" id="loginEmail" placeholder="email@gmail.com" required class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Password</label>
+          <div class="relative">
+            <input type="password" id="loginPassword" placeholder="Password kamu" required autocomplete="current-password" class="w-full bg-creamWhite border border-slateSubtle rounded-xl pl-4 pr-12 py-3.5 text-base text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
+            <button type="button" onclick="togglePw('loginPassword', this)" aria-label="Tampilkan password" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" id="btnLoginSubmit" class="w-full bg-brand hover:bg-brandDark py-3.5 rounded-xl font-bold text-sm text-white transition active:scale-95 flex items-center justify-center gap-2 mt-2 cursor-pointer">
+          <span>Masuk ke Portal Belajar</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <p class="text-center text-[11px] text-slateText pt-1">
+          Belum punya akun? <button type="button" onclick="switchAuthTab('register')" class="text-brand font-extrabold hover:underline cursor-pointer">Daftar di sini dulu</button>
+        </p>
+      </form>
+
+      <form id="formRegister" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Nama Lengkap</label>
+          <input type="text" id="regNama" placeholder="Nama Calon Mahasiswa" required class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Email Aktif</label>
+          <input type="email" id="regEmail" placeholder="email@gmail.com" required class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">No. WhatsApp</label>
+          <input type="tel" id="regWa" inputmode="tel" placeholder="081234567890" required autocomplete="tel" class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
+          <p class="text-[11px] text-slateText font-medium mt-1">Gunakan nomor yang aktif. Contoh: 081234567890</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Jenis Kelamin</label>
+          <select id="regJk" required class="w-full bg-creamWhite border border-slateSubtle rounded-xl px-4 py-3 text-sm text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
+            <option value="" disabled selected>Pilih jenis kelamin</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navyDark mb-1.5 uppercase tracking-wider">Buat Password</label>
+          <div class="relative">
+            <input type="password" id="regPassword" placeholder="Minimal 6 karakter" minlength="6" required autocomplete="new-password" class="w-full bg-creamWhite border border-slateSubtle rounded-xl pl-4 pr-12 py-3.5 text-base text-navyDark font-semibold focus:outline-none focus:ring-2 focus:ring-brand transition">
+            <button type="button" onclick="togglePw('regPassword', this)" aria-label="Tampilkan password" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 text-slateText hover:text-navyDark flex items-center justify-center cursor-pointer"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" id="btnRegSubmit" class="w-full bg-navyDark hover:bg-slateBlue py-3.5 rounded-xl font-extrabold text-sm text-white transition active:scale-95 flex items-center justify-center gap-2 mt-2 cursor-pointer">
+          <span>Lanjut Isi Target Kampus</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+    </div>
+  </div>
+
   <footer id="appFooter" class="text-center px-4 py-5 pb-24 md:pb-5 border-t border-slateSubtle text-[11px] text-slateText bg-white">
     &copy; 2026 <strong class="text-navyDark" data-app="nama">LockIn <span class="text-brand">Edu</span></strong><span data-app="mitra"></span>. All rights reserved. <span data-app="tagline">Focus. Master. Conquer.</span>
   </footer>
@@ -1380,7 +1381,24 @@
       const nav = document.getElementById('guestNav');
       nav.classList.toggle('hidden', !on);
       nav.classList.toggle('flex', on);
+      tampilkanPopupAuth(false);
     }
+
+    function depanTampil() { return !document.getElementById('landingSection').classList.contains('hidden'); }
+
+    function tampilkanPopupAuth(on) {
+      document.getElementById('authModal').classList.toggle('hidden', !on);
+      document.body.style.overflow = on ? 'hidden' : '';
+    }
+
+    // Menutup pop up tanpa menggeser halaman depan
+    function tutupAuth() {
+      history.replaceState(null, '', location.pathname + location.search);
+      tampilkanPopupAuth(false);
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !document.getElementById('authModal').classList.contains('hidden')) tutupAuth();
+    });
 
     function showLanding() {
       renderLanding();
@@ -1393,12 +1411,12 @@
       if (h === '#masuk' || h === '#daftar') {
         switchAuthTab(h === '#daftar' ? 'register' : 'login');
         showAuthForm();
-        window.scrollTo({ top: 0, behavior: 'auto' });
         return;
       }
-      showLanding();
+      const sudahTampil = depanTampil();
+      if (sudahTampil) tampilkanPopupAuth(false); else showLanding();
       const tujuan = ['#tentang', '#paket', '#tanya'].includes(h) ? document.querySelector(h) : null;
-      if (tujuan) tujuan.scrollIntoView(); else window.scrollTo({ top: 0, behavior: 'auto' });
+      if (tujuan) tujuan.scrollIntoView(); else if (!sudahTampil) window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     function bukaAuth(tab, paketId = null) {
@@ -1408,8 +1426,9 @@
     }
 
     function kembaliKeDepan() {
-      history.pushState(null, '', location.pathname + location.search);
+      if (location.hash) history.pushState(null, '', location.pathname + location.search);
       ruteTamu();
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     // Tombol Kembali di HP: dari login kembali ke halaman depan, bukan keluar dari web
@@ -1470,9 +1489,11 @@
       if (wa) linkWa.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo Admin ${APP.NAMA_1} ${APP.NAMA_2}, saya mau tanya tentang paket belajarnya.`)}`;
     }
 
+    // Login tampil sebagai pop up; halaman depan tetap terlihat di belakangnya
     function showAuthForm() {
-      tampilkanDepan(false);
-      document.getElementById('authSection').classList.remove('hidden');
+      setFocusMode(false);
+      if (!depanTampil()) { showLanding(); window.scrollTo({ top: 0, behavior: 'auto' }); }
+      tampilkanPopupAuth(true);
       document.getElementById('profileSection').classList.add('hidden');
       document.getElementById('dashboardSection').classList.add('hidden');
       document.getElementById('userBadge').classList.add('hidden');
@@ -1745,7 +1766,6 @@
 
     function showProfileForm() {
       tampilkanDepan(false);
-      document.getElementById('authSection').classList.add('hidden');
       document.getElementById('profileSection').classList.remove('hidden');
       document.getElementById('dashboardSection').classList.add('hidden');
       document.getElementById('userBadge').classList.add('hidden');
@@ -1754,7 +1774,6 @@
     function showDashboard() {
       tampilkanDepan(false);
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-      document.getElementById('authSection').classList.add('hidden');
       document.getElementById('profileSection').classList.add('hidden');
       document.getElementById('dashboardSection').classList.remove('hidden');
       document.getElementById('quizSection').classList.add('hidden');
@@ -2654,7 +2673,7 @@
 
     function openAdmin() {
       if (!isStaf()) return;
-      ['dashboardSection', 'quizSection', 'resultSection', 'authSection', 'profileSection'].forEach(i => {
+      ['dashboardSection', 'quizSection', 'resultSection', 'profileSection'].forEach(i => {
         const e = document.getElementById(i); if (e) e.classList.add('hidden');
       });
       document.getElementById('adminSection').classList.remove('hidden');
@@ -3870,7 +3889,9 @@
     }
 
     function confirmLogout() {
-      if (confirm("Keluar dari akun ini?")) logout();
+      if (!confirm("Keluar dari akun ini?")) return;
+      logout();
+      kembaliKeDepan(); // keluar atas kemauan sendiri: tampilkan halaman depan tanpa pop up login
     }
 
     // Statistik beranda dihitung dari riwayat tes milik user yang sedang login
